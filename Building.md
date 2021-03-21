@@ -1,7 +1,7 @@
 ### macOS
 ```
 cd ~/Desktop/
-git clone https://github.com/CloverHackyColor/CloverBootloader.git
+git clone --recurse-submodule https://github.com/CloverHackyColor/CloverBootloader.git
 cd CloverBootloader
 . ./edksetup.sh
 ./ebuild.sh -fr
@@ -10,7 +10,7 @@ cd CloverBootloader
 ```
 sudo apt install build-essential nasm uuid-dev genisoimage
 cd ~/Desktop/
-git clone https://github.com/CloverHackyColor/CloverBootloader.git
+git clone --recurse https://github.com/CloverHackyColor/CloverBootloader.git
 cd CloverBootloader
 . ./edksetup.sh
 ./ebuild.sh -fr
