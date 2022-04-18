@@ -14,5 +14,5 @@ Intel, Apple, Oracle, Chameleon, rEFIt and Xom.
 ### Clover is open source based on different projects: 
 - Clover, rEFIt, XNU, VirtualBox. The main is EDK2 latest revision. 
 https://github.com/CloverHackyColor/CloverBootloader
-
+- Clover customization themes https://github.com/CloverHackyColor/CloverThemes
 
