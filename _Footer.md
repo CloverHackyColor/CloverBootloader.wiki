@@ -15,4 +15,4 @@ Intel, Apple, Oracle, Chameleon, rEFIt and Xom.
 - Clover, rEFIt, XNU, VirtualBox. The main is EDK2 latest revision. 
 https://github.com/CloverHackyColor/CloverBootloader
 - Clover customization themes https://github.com/CloverHackyColor/CloverThemes
-
+- Recent developments and changes in details at https://www.insanelymac.com/forum/topic/304530-clover-change-explanations/
