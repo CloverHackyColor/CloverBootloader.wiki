@@ -3111,7 +3111,24 @@ Skylake or Kabylake: 1295
 
 </details>
 
-- **[Disable Drivers](https://sourceforge.net/p/cloverefiboot/wiki/DisableDrivers/)**
+## Disable Drivers: ⇩
+<details> 
+  <summary>View Disable Drivers</summary>
+
+DisableDrivers
+
+```
+<key>DisableDrivers</key>
+<array>
+    <string>CsmVideoDxe</string>
+    <string>VBoxExt4</string>
+</array>
+```
+
+The purpose of this parameter is to have multiple configurations in the *OEM* folder. Only one driver folder exists, though, and it may be necessary to disable specific drivers for different configurations. One may need *OsxAptioFixDxe*, another one *EmuVariableDxe*.
+
+</details>
+
 
 - **[GUI](https://sourceforge.net/p/cloverefiboot/wiki/GUI)**
     - [TextOnly](https://sourceforge.net/p/cloverefiboot/wiki/GUI#gui_textonly)
