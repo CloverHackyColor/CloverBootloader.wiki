@@ -1146,7 +1146,7 @@ Parameter group for tweaking setting affecting PCI devices.
 
 
 ----
-# Inject
+* Inject
 ```
 <key>Inject</key>
 <false/>
