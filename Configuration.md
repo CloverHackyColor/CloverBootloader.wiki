@@ -4005,7 +4005,9 @@ For these cases Clover allows you to set FakeCPUID in config.plist or even throu
 
 The following table shows all supported CPUIDs by different OS X versions:
 
-![FakeCPUID Table](http://f.cl.ly/items/2q0x3Z2N1R0O470g0G1a/CPUID_table.png)
+![FakeCPUID Table](https://user-images.githubusercontent.com/6248794/164104704-7e459807-346e-4820-8d7f-0365766b7eec.png)
+
+
 
 ------
 * AppleIntelCPUPM
