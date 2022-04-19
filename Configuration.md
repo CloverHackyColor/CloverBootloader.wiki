@@ -3395,7 +3395,7 @@ If the automatically scan entries are not enough you can add your own custom boo
 - `Volume` - A volume name or GUID to be used when scanning for loader.
 - `VolumeType` - The type of volume you want your custom entry to match. Can be a string with one type or an array with multiple types. Valid volume types are `Internal`, `External`, `Optical` and `FireWire`.
 - `Path` - Location to scan for the efi loader.
-- `Arguments` - Arguments that are to be passed to the loader. Overides the default boot arguments in [Boot / Arguments](https://sourceforge.net/p/cloverefiboot/wiki/Boot#Arguments).
+- `Arguments` - Arguments that are to be passed to the loader. Overides the default boot arguments in [Boot / Arguments](https://github.com/CloverHackyColor/CloverBootloader/wiki/Configuration#boot-).
 - `AddArguments` - Adds to the [default boot arguments](https://github.com/CloverHackyColor/CloverBootloader/wiki/Configuration#boot-). For a SubEntry it adds to the arguments of the main entry.
 - `Title` - Changes the display title. Uses the format "`Boot <Title> from <VolumeName>`"
 - `FullTitle` - Sets the display title to only "`<FullTitle>`" without any format.
