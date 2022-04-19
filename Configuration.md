@@ -4591,10 +4591,6 @@ Device (GIGE)
 </dict>
 ```
 
-<h1>Table of Contents</h1>
-
-- [TOC]
-
 -----
 # CustomUUID
 
