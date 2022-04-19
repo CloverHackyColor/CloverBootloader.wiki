@@ -3641,7 +3641,7 @@ This parameter group is made for injecting video card properties as done, for ex
 
 
 ------
-# Inject
+* Inject
 
 ```
 <key>Inject</key>
