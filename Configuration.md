@@ -763,10 +763,8 @@ Old setting inside DSDT fixes remains for backward compatibility but I recommend
 
 
 ## Boot: ⇩
-<details> 
-  <summary>View Boot</summary>
 
-* Arguments
+# Arguments
 
 ```
 <key>Arguments</key>
@@ -785,7 +783,7 @@ At this section you can add "Boot Flags" and "Kernel Flags" to be used by the sy
 
 -----
 
-* Legacy
+# Legacy
 
 ```
 <key>Legacy</key>
@@ -809,7 +807,7 @@ Additionally for UEFI boot you may specify which HDD to boot (not only the first
 
 -----
 
-* Timeout
+# Timeout
 
 ```
 <key>Timeout</key>
@@ -827,7 +825,7 @@ Clover must have be able to find a default entry for it to automatically boot in
 
 -----
 
-* DefaultVolume
+# DefaultVolume
 
 ```
 <key>DefaultVolume</key>
@@ -846,7 +844,7 @@ OS X Startup Disk can be used to reboot into another volume, but for the followi
 
 -----
 
-* DefaultLoader
+# DefaultLoader
 
 ```
 <key>DefaultLoader</key>
@@ -857,7 +855,7 @@ In addition to [DefaultVolume]above, the path of the loader can be specified as 
 
 -----
 
-* IgnoreNVRAMBoot
+# IgnoreNVRAMBoot
 
 ```
 <key>IgnoreNVRAMBoot</key>
@@ -868,7 +866,7 @@ Ignores the setting of Startup Disk panel and allows booting into the same opera
 
 -----
 
-* Debug
+# Debug
 
 **Formerly known as "Log" before revision 3064**
 
@@ -881,7 +879,7 @@ If you are unable to boot into the Clover you can use this setting to produces a
 
 -----
 
-* Fast
+# Fast
 
 ```
 <key>Fast</key>
@@ -895,7 +893,7 @@ Instead, you can try a custom compilation: * disable GUI in CloverEFI (3 seconds
 
 -----
 
-* XMPDetection
+# XMPDetection
 
 ```
 <key>XMPDetection</key>
@@ -911,7 +909,7 @@ Detect best eXtreme Memory Profile when detecting memory or disable XMP detectio
 
 -----
 
-* Secure
+# Secure
 
 ```
 <key>Secure</key>
@@ -924,7 +922,7 @@ The aim is to use Clover while Secure Boot is enabled. Clover's binary will need
 
 -----
 
-* NeverHibernate
+# NeverHibernate
 
 ```
 <key>NeverHibernate</key>
@@ -935,7 +933,7 @@ Disables the hibernation state detection.
 
 -----
 
-* CustomLogo
+# CustomLogo
 
 ```
 <key>CustomLogo</key>
@@ -958,7 +956,7 @@ If no option is specified then the boot screen will be drawn only for >= 10.10 Y
 The `CustomLogo` key can also be used under GUI/Custom/Entries in conjunction with BootBgColor for a different screen for every OS. However, the graphics output protocol is not in anyway modified so if the OS draws after it is started then it is after the boot screen is drawn and will overwrite the custom logo, at least for now.
 
 -----
-* HibernationFixup
+# HibernationFixup
 **Rev 4223**
 
 ```
@@ -968,7 +966,7 @@ The `CustomLogo` key can also be used under GUI/Custom/Entries in conjunction wi
 To be used for Hibernation modes 25 & 3 with Lilu.kext and HibernationFixup.kext.
 
 -----
-* RtcHibernateAware
+# RtcHibernateAware
 **Rev 4450**
 
 A data leak issue was identified in the hibernation code, allowing hibernation encryption key to be passed to the system through RTC and preserved till the next hibernation without a subsequent erase. More details could be found in [this message](https://www.insanelymac.com/forum/topic/329777-clover-problems-report-features-request/?do=findComment&comment=2611823). To workaround this issue a new option enabling RTC memory erase upon waking from hibernation was added:
@@ -997,7 +995,7 @@ Last, but not least:
 If Hibernation does not work for you… well, RIP. Believe me or not, but it is not something you should rely on. Especially if you care about security and privacy of your data.
 
 -----
-* SignatureFixup
+# SignatureFixup
 **Rev 4270**
 
 ```
@@ -1013,11 +1011,8 @@ Anyway, the Signature must be fixed.
 If True then the value is from hibernate image
 If False then the value is zero and it will be copied by kernel into the image.
 
-</details>
 
 ## CPU: ⇩
-<details> 
-  <summary>View CPU</summary>
 
 ```
 <key>CPU</key>
@@ -1031,7 +1026,7 @@ This group of parameters helps with CPU definitions in case the internal algorit
 
 
 ----
-* FrequencyMHz
+# FrequencyMHz
 
 ```
 <key>FrequencyMHz</key>
@@ -1043,7 +1038,7 @@ CPU base frequency in MHz. Usually Clover will get it from DMI, however if it is
 Most probably this parameter will be excluded in coming revisions due to its dangerous and harmful nature.
 
 ----
-* BusSpeedkHz
+# BusSpeedkHz
 
 ```
 <key>BusSpeedkHz</key>
@@ -1061,7 +1056,7 @@ If ASUS uses a rail frequency of 1600 MHz and a multiplier of 8, the formula doe
 Attention: UEFI booting will produce an inaccurate value. It is recommended manually specify the value, which is calculated more accurately during a boot with Clover EFI.
 
 ----
-* QPI
+# QPI
 
 ```
 <key>QPI</key>
@@ -1079,7 +1074,7 @@ To achieve that with Clover here’s what to do:
 If you don’t do step 2 then for Sandy Bridge and newer CPU’s, AppleSMBIOS.kext will multiply any non zero values reported by SMBIOS table type 4 -> External Clock by 4. [See DHP’s posts for ref.](http://www.insanelymac.com/forum/topic/253642-dsdt-for-asus-p8p67-m-pro/?p=1679440)
 
 ----
-* Type
+# Type
 ```
 <key>Type</key>
 <string>0x0201</string>
@@ -1088,7 +1083,7 @@ If you don’t do step 2 then for Sandy Bridge and newer CPU’s, AppleSMBIOS.ke
 This result of this value can only be found in Apple's specification and it is used in the window *About this Mac*, which is displaying the according processor name. Otherwise "Unknown CPU" will be displayed. An invocation of CPUID was not possible due to PowerPC and due to Apple's different view of the world SMBIOS table 4 is not used either. Clover knows most values but due to the fact that hardware development does not stand still, you can specify this value. Again, this is purely cosmetic.
 
 ----
-* Latency
+# Latency
 ```
 <key>Latency</key>
 <string>0x03E9</string>
@@ -1098,7 +1093,7 @@ This parameter value represents the C3 entry latency issued when entering C3 sta
 Notebook users should use `0x00FA` to enable power management.
 
 ----
-* C2
+# C2
 
 ```
 <key>C2</key>
@@ -1108,7 +1103,7 @@ Notebook users should use `0x00FA` to enable power management.
 Enable C2 state.
 
 ----
-* C4
+# C4
 
 ```
 <key>C4</key>
@@ -1118,7 +1113,7 @@ Enable C2 state.
 Enable C4 state.
 
 ----
-* C6
+# C6
 
 ```
 <key>C6</key>
@@ -1127,11 +1122,9 @@ Enable C4 state.
 
 Enable C6 state.
 
-</details>
 
 ## Devices: ⇩
-<details> 
-  <summary>View Devices</summary>
+
 ```
 <key>Devices</key>
 <dict>
@@ -1144,7 +1137,7 @@ Parameter group for tweaking setting affecting PCI devices.
 
 
 ----
-* Inject
+# Inject
 ```
 <key>Inject</key>
 <false/>
@@ -1153,7 +1146,7 @@ Parameter group for tweaking setting affecting PCI devices.
 Enabling it will cause the automatic injection to turn off and allow the injection of a custom string from `Properties`.
 
 ----
-* Properties
+# Properties
 
 ```
 <key>Properties</key>
@@ -2886,7 +2879,7 @@ More detailed instructions followed.
 This way we can deprecate Arbitrary section.
 
 ----
-* FakeID
+# FakeID
 
 ```
   <key>FakeID</key>
@@ -2919,7 +2912,7 @@ This substitution will work if InjectATI (Nvidia, Intel) is set. Or if FixDsdtMa
 Likewise, the IMEI fix will only work if the DSDT Patch `AddMCHC_0008` is enabled.
 
 ----
-* Audio
+# Audio
 
 ```
 <key>Audio</key>
@@ -2931,7 +2924,7 @@ Likewise, the IMEI fix will only work if the DSDT Patch `AddMCHC_0008` is enable
 Parameter group for tweaking setting affecting audio devices.
 
 ----
-** Audio / Inject
+## Audio / Inject
 ```
 <key>Inject</key>
 <string>Detect</string>
@@ -2947,7 +2940,7 @@ Property injection for the sound chip. Only works when the DSDT defines `Device 
 These numbers are incorrect, you will need to find the correct value and possibly replace the layout file bundled with AppleHDA to get the chip working.
 
 ----
-** Audio / ResetHDA
+## Audio / ResetHDA
 
 ```
 <key>ResetHDA</key>
@@ -2957,7 +2950,7 @@ These numbers are incorrect, you will need to find the correct value and possibl
 Audio controller initialization. Some users have non-working sound after cold boot but works after restart or wake (even on Windows!). This is a workaround that works at early boot, so it will affect Windows as well.
 
 ----
-** Audio / AFGLowPowerState
+## Audio / AFGLowPowerState
 
 ```
 <key>AFGLowPowerState</key>
@@ -2967,7 +2960,7 @@ Audio controller initialization. Some users have non-working sound after cold bo
 This helps remove cracking sounds at audio output after idle mode, so sound card is always on.
 
 ----
-* USB
+# USB
 
 ```
 <key>USB</key>
@@ -2979,7 +2972,7 @@ This helps remove cracking sounds at audio output after idle mode, so sound card
 Parameter group for tweaking setting affecting PCI devices.
 
 ----
-** USB / Inject
+## USB / Inject
 
 ```
 <key>Inject</key>
@@ -2989,7 +2982,7 @@ Parameter group for tweaking setting affecting PCI devices.
 Injects USB properties. You can turn it off for whatever reason, if you need. It is also disabled if the *DSDT patch mask* matches `0x1000` to prevent data duplication.
 
 ----
-** USB / FixOwnership
+## USB / FixOwnership
 
 ```
 <key>FixOwnership</key>
@@ -3001,7 +2994,7 @@ It is possible to leave USB injection enabled and only turn off the ownership fi
 This fix is not relevant for UEFI booting.
 
 ----
-** USB / AddClockID
+## USB / AddClockID
 
 ```
 <key>AddClockID</key>
@@ -3017,7 +3010,7 @@ Injects the property "AAPL,clock-id" with a unique identifier for each device. S
 
 Default value is set to disabled.
 
-** USB / HighCurrent
+## USB / HighCurrent
 
 ```
 <key>HighCurrent</key>
@@ -3027,7 +3020,7 @@ Default value is set to disabled.
 More power needed to charge iPad from USB ports.
 
 ----
-* UseIntelHDMI
+# UseIntelHDMI
 
 ```
 <key>UseIntelHDMI</key>
@@ -3038,7 +3031,7 @@ More power needed to charge iPad from USB ports.
 If TRUE, *hda-gfx=onboard-1* will be injected into the GFX0 and HDEF devices. Also, if an ATI or Nvidia HDMI device is present, they'll be assigned to *onboard-2*. If FALSE, then ATI or Nvidia devices will get *onboard-1* as well as the HDAU device if present.
 
 ----
-* AddProperties
+# AddProperties
 ```
 <key>AddProperties</key>
 <array>
@@ -3079,7 +3072,7 @@ This key will affect DSDT fixes and force them to generate an empty _DSM. For ex
 This works only for Display, Sound, LAN and WiFi.
 
 -----
-* SetIntelMaxBacklight
+# SetIntelMaxBacklight
 Fix MaxBrightness for Intel HD3000/4000 proposed by Dr.Hurt [here](https://www.insanelymac.com/forum/topic/284656-clover-general-discussion/page-722?p=2489740&do=findComment&comment=2489740)
 New setting in config plist
 
@@ -3110,8 +3103,7 @@ Skylake or Kabylake: 1295
 </details>
 
 ## Disable Drivers: ⇩
-<details> 
-  <summary>View Disable Drivers</summary>
+
 
 DisableDrivers
 
@@ -3125,12 +3117,11 @@ DisableDrivers
 
 The purpose of this parameter is to have multiple configurations in the *OEM* folder. Only one driver folder exists, though, and it may be necessary to disable specific drivers for different configurations. One may need *OsxAptioFixDxe*, another one *EmuVariableDxe*.
 
-</details>
+
 
 
 ## GUI: ⇩
-<details> 
-  <summary>View GUI</summary>
+
 
 The GUI settings can me modified by changing parameters in the *GUI* section of the main configuration file *config.plist*.
 
@@ -3145,7 +3136,7 @@ The GUI settings can me modified by changing parameters in the *GUI* section of 
 
 
 ------
-* TextOnly
+# TextOnly
 ```
 <key>TextOnly</key>
 <false/>
@@ -3154,7 +3145,7 @@ The GUI settings can me modified by changing parameters in the *GUI* section of 
 Text-only menu mode for a minimal GUI and faster loading times.
 
 ------
-* Theme
+# Theme
 
 The design of the GUI depends on the chosen theme, which is set using:
 
@@ -3166,7 +3157,7 @@ The design of the GUI depends on the chosen theme, which is set using:
 Additionally you can set the theme in the preference panel. This setting overrides the one in the configuration file. In case an invalid theme name is used here (no theme.plist exists at the given path), then the configuration file setting is used again. If even here the theme name is invalid, then you will be greeted with an ugly fallback theme that will still be operational.
 
 ------
-* ScreenResolution
+# ScreenResolution
 
 ```
 <key>ScreenResolution</key>
@@ -3176,7 +3167,7 @@ Additionally you can set the theme in the preference panel. This setting overrid
 You can set the desired screen resolution if it is supported by the video card and the monitor. Clover will try to set the highest available resolution, however it might fail. You can check the list of supported resolutions in the boot log. In case `PatchVBios=Yes` is used in the *Graphics* section, you will get the highest resolution supported by the monitor. In that case this parameter may be obsolete. The default value is `1024x768`.
 
 ------
-* ConsoleMode
+# ConsoleMode
 
 ```
 <key>ConsoleMode</key>
@@ -3191,7 +3182,7 @@ Will switch the console driver to requested console mode (which is used by shell
 - `[Number]` - Selects specific mode. See *boot.log* from revison >= 2496 for a list of available modes.
 
 ------
-* Language
+# Language
 
 ```
 <key>Language</key>
@@ -3204,7 +3195,7 @@ Available languages codes are:
 `en`, `ru`, `fr`, `it`, `es`, `pt`, `br`, `de`, `nl`, `pl`, `ua`, `cz`, `hr`, `id`, `ko`
 
 ------
-* CustomIcons
+# CustomIcons
 
 ```
 <key>CustomIcons</key>
@@ -3214,7 +3205,7 @@ Available languages codes are:
 Enabling this key will load the icon from the partition itself. You may assign your own icons to each volume, and you can use different icons for different volumes, even when they have the same OS.
 
 ------
-* Mouse
+# Mouse
 
 ```
 <key>Mouse</key>
@@ -3236,7 +3227,7 @@ Enabling this key will load the icon from the partition itself. You may assign y
 - `DoubleClick` - Pause for double click detection in milliseconds. Until now `500`has been a good value for everyone.
 
 ------
-* Scan
+# Scan
 ```
 <key>Scan</key>
 <true/>
@@ -3245,7 +3236,7 @@ Enabling this key will load the icon from the partition itself. You may assign y
 Enable or disable all automatic scans.
 
 ------
-** Scan / Entries
+## Scan / Entries
 
 ```
 <key>Scan</key>
@@ -3258,7 +3249,7 @@ Enable or disable all automatic scans.
 Enable or disable the automatic UEFI entries scan.
 
 ------
-** Scan / Tool
+## Scan / Tool
 
 ```
 <key>Scan</key>
@@ -3271,7 +3262,7 @@ Enable or disable the automatic UEFI entries scan.
 Enable or disable the automatic UEFI tool scan.
 
 ------
-** Scan / Legacy
+## Scan / Legacy
 
 ```
 <key>Scan</key>
@@ -3284,7 +3275,7 @@ Enable or disable the automatic UEFI tool scan.
 Enable or disable automatic legacy scan. Also choose from `First` to list in the beginning, `Last` to list it in the end.
 
 ------
-** Scan / Kernel
+## Scan / Kernel
 
 ```
 <key>Scan</key>
@@ -3306,7 +3297,7 @@ Enable or disable automatic Linux kernel scan. Additionally you may choose betwe
 - `None` - no kernel scan
 
 ------
-* Hide
+# Hide
 
 ```
 <key>Hide</key>
@@ -3319,7 +3310,7 @@ Enable or disable automatic Linux kernel scan. Additionally you may choose betwe
 Hide a partition with given name or GUID.
 
 ------
-* Custom
+# Custom
 
 ```
 <key>Custom</key>
@@ -3331,7 +3322,7 @@ Hide a partition with given name or GUID.
 If the automatically scan entries are not enough you can add your own custom boot entries.
 
 ------
-** Custom / Entries
+## Custom / Entries
 
 ```
 <key>Entries</key>
@@ -3412,7 +3403,7 @@ If the automatically scan entries are not enough you can add your own custom boo
 - `KernelAndKextPatches` - Uses the same hierarchy and offers the same functionality found in [KernelAndKextPatches](https://sourceforge.net/p/cloverefiboot/wiki/KernelAndKextPatches), so you can selectively apply patches for each entry. Only works with revision 2797 or higher.
 
 ------
-** Custom / Legacy
+## Custom / Legacy
 
 ```
 <key>Legacy</key>
@@ -3443,7 +3434,7 @@ If the automatically scan entries are not enough you can add your own custom boo
 - `Type` - The type of OS that is being scanned for. Valid types are `OSX`, `OSXInstaller`, `OSXRecovery`, `Windows`, `Linux`, `LinuxKernel`. If Type is not one of these it will be treated as all types.
 
 ------
-** Custom / Tool
+## Custom / Tool
 
 ```
 <key>Tool</key>
@@ -3475,7 +3466,7 @@ If the automatically scan entries are not enough you can add your own custom boo
 More explanation will come.
 
 ------
-* ShowOptimus
+# ShowOptimus
 ```
 <key>ShowOptimus</key>
 <true/>
@@ -3493,7 +3484,7 @@ The criteria is a number of videocard found.
 I am not sure if someone else needed this feature so default behaviour to be not shown.
 
 -----
-* KbdPrevLang
+# KbdPrevLang
 **Rev 4719**
 
 Added prelang kbd option if want to keep language when updating macOS with **native NVRAM**.
@@ -3521,7 +3512,7 @@ You can fix issues below if use this key:
 2. always keep english when updating macOS in recovery despite to user already use other language in macOS.
 
 -----
-* Dark/Light/Daytime themes
+# Dark/Light/Daytime themes
 
 **Rev 4644**
 A possibility to choose between **Light** and **Dark** embedded themes
@@ -3540,7 +3531,7 @@ The result:
 ![img](https://www.insanelymac.com/forum/uploads/monthly_2018_08/899048294_2018-08-1023_56_44.png.3d0affada5ebc0cfcaba26d26f24495c.png)
 
 -----
-* Daytime Support
+# Daytime Support
 
 **Rev 4773**
 
@@ -3565,7 +3556,7 @@ Then BIOS time + Timezone will be compared to 8:00 of morning and 20:00 of eveni
 Clovy SVG theme has os_moja_night icon and Background_night to choose depending on daylight.
 
 -----
-* Disable Logging
+# Disable Logging
 
 **Rev 4794**
 
@@ -3580,7 +3571,7 @@ The setting can be changed in` Clover GUI`> `Options`> `System Parameters`
 ![img](https://www.insanelymac.com/forum/uploads/monthly_2018_12/screenshot15.png.7f835fee81a239cff91ececf33e6460b.png)
 
 -----
-* PlayAsync
+# PlayAsync
 
 **Rev 4840**
 
@@ -3600,7 +3591,7 @@ To switch edit config.plist
 ```
 
 -----
-* Startup Sound Configuration UI
+# Startup Sound Configuration UI
 
 **Rev 4847-4852**
 
@@ -3622,11 +3613,8 @@ Computer will play a sound before enter Clover GUI. To do this you have to
 
 No more needs in BootChimeCfg and BootChimeDxe while the compatibility still remains
 
-</details>
 
 ## Graphics: ⇩
-<details> 
-  <summary>View Graphics</summary>
 
 ```
 <key>Graphics</key>
@@ -3639,7 +3627,7 @@ This parameter group is made for injecting video card properties as done, for ex
 
 
 ------
-* Inject
+# Inject
 
 ```
 <key>Inject</key>
@@ -3651,7 +3639,7 @@ Enables graphics injection, which is necessary for a working system. It is only 
 Enabled by default.
 
 ------
-** Inject / Intel
+## Inject / Intel
 
 ```
 <key>Inject</key>
@@ -3662,7 +3650,7 @@ Enabled by default.
 ```
 
 ------
-** Inject / ATI
+## Inject / ATI
 
 ```
 <key>Inject</key>
@@ -3673,7 +3661,7 @@ Enabled by default.
 ```
 
 ------
-** Inject / NVidia
+## Inject / NVidia
 
 ```
 <key>Inject</key>
@@ -3684,7 +3672,7 @@ Enabled by default.
 ```
 
 ------
-* VRAM
+# VRAM
 
 ```
 <key>VRAM</key>
@@ -3694,7 +3682,7 @@ Enabled by default.
 Amount of video memory in MB. It is determined automatically but no one will be harmed if you write a correct value. However, changing it has not helped anyone yet.
 
 ------
-* LoadVBios
+# LoadVBios
 
 ```
 <key>LoadVBios</key>
@@ -3709,7 +3697,7 @@ Apparently the video bios written to the card's ROM does not match the one store
 - `<false/>` - For all other variants
 
 ------
-* DualLink
+# DualLink
 
 ```
 <key>DualLink</key>
@@ -3721,7 +3709,7 @@ Default is `1`.
 Some systems show a quartered screen. Use `0` to solve this problem, as showed in the example above.
 
 ------
-* PatchVBios
+# PatchVBios
 
 ```
 <key>PatchVBios</key>
@@ -3736,7 +3724,7 @@ In case `ScreenResolution` in section `GUI` is set, it will be used for this pat
 Should the automatic patch fail, then you can specify a manual one.
 
 ------
-* PatchVBiosBytes
+# PatchVBiosBytes
 
 ```
 <key>PatchVBiosBytes</key>
@@ -3756,7 +3744,7 @@ This example applied to an AMD Radeon HD 6670 video bios, resulting in a replace
 It is possible to apply multiple patches. An Nvidia video bios, for instance, was successfully modified with four patches.
 
 ------
-* EDID
+# EDID
 
 ```
 <key>EDID</key>
@@ -3851,7 +3839,7 @@ https://github.com/1and1get2/Clover/commit/ee301efdcce8ae1e47be21267490753a0c145
 The discussion was at tmx site as well wrong and without result. And I don't know who is initial inventor because in those matter it can't work properly.
 
 ------
-* VideoPorts
+# VideoPorts
 
 ```
 <key>VideoPorts</key>
@@ -3862,7 +3850,7 @@ The discussion was at tmx site as well wrong and without result. And I don't kno
 The amount of ports on a video card, including TVO and/or HDMI. The chosen Apple framebuffer may not correspond to our real video card.
 
 ------
-* FBName
+# FBName
 
 ```
 <key>FBName</key>
@@ -3879,7 +3867,7 @@ Small guidance table:
 *Series v / Type >*|Mobile|Desktop :---|:---|:--- HD 5000|Alouatta|Baboon HD 6000|Cttail|Ipomoea HD 7000|Pondweed|Futomaki
 
 ------
-* NVCAP
+# NVCAP
 
 ```
 <key>NVCAP</key>
@@ -3898,7 +3886,7 @@ You can also find other methods on calculating a correct value for this line.
 Clover will try to generate one according to the video bios.
 
 ------
-* display-cfg
+# display-cfg
 
 ```
 <key>display-cfg</key>
@@ -3909,7 +3897,7 @@ Clover will try to generate one according to the video bios.
 This parameter is also just for Nvidia cards. For details see the [topic on projectosx](http://www.projectosx.com/forum/index.php?showtopic=1105). However the listed examples are controversial. You can see real configurations in [this topic](http://www.projectosx.com/forum/index.php?showtopic=370). Apparently it is best to just let Clover handle this value. Leave it out completely and let Clover do the calculation.
 
 ------
-* ig-platform-id
+# ig-platform-id
 
 ```
 <key>ig-platform-id</key>
@@ -3924,7 +3912,7 @@ Here is a table with possible values:
 Value|Type|Ports :---|:---|:--- 0x01660000|Mobile|4 ports: 1 LVDS, 3 DP 0x01660001|Mobile|4 ports: 1 LVDS, 1 HDMI, 2 DP 0x01660002|Mobile|1 port: LVDS 0x01660003|Mobile|4 ports: 1 LVDS, 1 HDMI e 2 DP 0x01660004|Mobile|1 port: LVDS 0x01620005|Desktop|3 ports: DP 0x01620006|Desktop|0 ports 0x01620007|Desktop|0 ports 0x01660008|Mobile|3 ports: 1 LVDS, 2 DP 0x01660009|Mobile|3 ports: 1 LVDS, 2 DP 0x0166000a|Mobile|3 ports: 2 DP, 1 HDMI 0x0166000b|Mobile|3 ports: 2 DP, 1 HDMI
 
 -----
-* RadeonDeInit
+# RadeonDeInit
 **Rev 4296**
 
 A possibility to de-init Radeon cards.
@@ -3945,11 +3933,8 @@ Related threads
  
 [Tracing back the AMD GPU wakeup issue to its origin](https://www.insanelymac.com/forum/topic/328549-tracing-back-the-amd-gpu-wakeup-issue-to-its-origin/)
 
-</details>
 
 ## KernelAndKextPatches: ⇩
-<details> 
-  <summary>View KernelAndKextPatches</summary>
 
 KernelAndKextPatches
 
@@ -3968,7 +3953,7 @@ Should the cache be missing because of other reasons, then patching will not be 
 
 
 ------
-* Debug
+# Debug
 
 ```
 <key>Debug</key>
@@ -3978,7 +3963,7 @@ Should the cache be missing because of other reasons, then patching will not be 
 Enables detailed output describing the patching process. This prints kernel patches and kext injection debug messages to the screen, since standard boot log is already closed. Useful for debugging purposes.
 
 ------
-* KernelCpu
+# KernelCpu
 
 ```
 <key>KernelCpu</key>
@@ -3988,7 +3973,7 @@ Enables detailed output describing the patching process. This prints kernel patc
 Eliminates kernel panics related to an unsupported CPU like Yonah, Atom or Haswell for old systems. However, the kernel has other algorithms which will not work correctly when using an unsupported CPU and this patch will not solve all problems. It is highly unlikely that this will work with a Pentium M, Pentium 4 or and AMD. The use of a special replacement kernel is advised in such cases.
 
 ------
-* FakeCPUID
+# FakeCPUID
 
 ```
 <key>FakeCPUID</key>
@@ -4008,7 +3993,7 @@ The following table shows all supported CPUIDs by different OS X versions:
 
 
 ------
-* AppleIntelCPUPM
+# AppleIntelCPUPM
 
 ```
 <key>AppleIntelCPUPM</key>
@@ -4020,7 +4005,7 @@ AsusAICPUPM key was renamed to AppleIntelCPUPM.
 Some vendors, like ASUS, restrict the use of MSR register 0xE2 in their power management module to ReadOnly. On Sandy/Ivy Bridge systems the kext **AppleIntelCpuPowerManagement** will try to write to this register and cause a kernel panic. This patch will eliminate the kext's write operations.
 
 ------
-* KernelPm
+# KernelPm
 
 ```
 <key>KernelAndKextPatches</key>
@@ -4033,7 +4018,7 @@ Some vendors, like ASUS, restrict the use of MSR register 0xE2 in their power ma
 Kernel power management patch for Haswell with locked msrs. Works with 10.8.5 and 10.9 kernels.
 
 ------
-* AppleRTC
+# AppleRTC
 
 ```
 <key>AppleRTC</key>
@@ -4044,7 +4029,7 @@ OS X has compatibility issues with a BIOS CMOS resulting in its reset on each wa
 If this does not help, the kext itself can be patched, which is done here.
 
 ------
-* KernelLapic
+# KernelLapic
 
 ```
 <key>KernelLapic</key>
@@ -4054,7 +4039,7 @@ If this does not help, the kext itself can be patched, which is done here.
 HP notebooks have *lapic* problems, which can be solved by using the boot parameter `cpus=1` or by using this option.
 
 ------
-* KernelHaswellE
+# KernelHaswellE
 
 ```
 <key>KernelHaswellE</key>
@@ -4065,7 +4050,7 @@ HP notebooks have *lapic* problems, which can be solved by using the boot parame
 Haswell-E setups are currently not supported by the OS X kernel (as of OS X 10.10.2). This patch gets rid of the blocking compatibility checks. Note that this will not enable Power Management or similar features.
 
 ------
-* KextsToPatch
+# KextsToPatch
 
 ```
 <key>KextsToPatch</key>
@@ -4155,7 +4140,7 @@ It is sometimes necessary to additionally modify a kext's Info.plist. In this ca
 Side note: The patch is supposed to be done in the cache. If you patch an Info.plist to allow the loading of a kext, then it is not yet present in the cache. You will need to reboot twice. First with the key *NoCaches* to allow *FSInject* to load the kext and a second time for the cache to be patched successfully.
 
 ------
-* ForceKextsToLoad
+# ForceKextsToLoad
 
 ```
 <key>ForceKextsToLoad</key>
@@ -4168,7 +4153,7 @@ Side note: The patch is supposed to be done in the cache. If you patch an Info.p
 Force load kexts (and plugins) from booted volume so it can be patched. It also accepts directories to force load/inject every kext in the folder.
 
 ------
-* ATIConnectorsController
+# ATIConnectorsController
 
 ```
 <key>ATIConnectorsController</key>
@@ -4189,7 +4174,7 @@ This method works for systems using Mac OS X 10.7 or newer.
 More info in the [post of bcc9](http://www.insanelymac.com/forum/topic/249642-editing-custom-personalities-for-ati-radeon-hd45xxx/) on insanelymac.
 
 -----
-* KernelXCPM
+# KernelXCPM
 **Rev 4250**
 
 ```
@@ -4198,38 +4183,482 @@ More info in the [post of bcc9](http://www.insanelymac.com/forum/topic/249642-ed
 ```
 XCPM patch for IvyBridge CPUs.
 
-</details>
+## RtVariables: ⇩
 
-- **[RtVariables](https://sourceforge.net/p/cloverefiboot/wiki/RtVariables)**
-    - [MLB](https://sourceforge.net/p/cloverefiboot/wiki/RtVariables#rtvariables_mlb)
-    - [ROM](https://sourceforge.net/p/cloverefiboot/wiki/RtVariables#rtvariables_rom)
-    - [CsrActiveConfig](https://sourceforge.net/p/cloverefiboot/wiki/RtVariables#rtvariables_csractiveconfig)
-    - [BooterConfig](https://sourceforge.net/p/cloverefiboot/wiki/RtVariables#rtvariables_booterconfig)
-    - [MountEFI](https://sourceforge.net/p/cloverefiboot/wiki/RtVariables#rtvariables_mountefi)
-    - [LogEveryBoot](https://sourceforge.net/p/cloverefiboot/wiki/RtVariables#rtvariables_logeveryboot)
-    - [LogLineCount](https://sourceforge.net/p/cloverefiboot/wiki/RtVariables#rtvariables_loglinecount)
+```
+<key>RtVariables</key>
+<dict>
+...
+</dict>
+```
 
-- **[SMBIOS](https://sourceforge.net/p/cloverefiboot/wiki/SMBIOS)**
-    - [ProductName](https://sourceforge.net/p/cloverefiboot/wiki/SMBIOS#smbios_productname)
-    - [Family](https://sourceforge.net/p/cloverefiboot/wiki/SMBIOS#smbios_family)
-    - [SmUUID](https://sourceforge.net/p/cloverefiboot/wiki/SMBIOS#smbios_smuuid)
-    - [FirmwareFeatures](https://sourceforge.net/p/cloverefiboot/wiki/SMBIOS#smbios_firmwarefeatures)
-    - [SerialNumber](https://sourceforge.net/p/cloverefiboot/wiki/SMBIOS#smbios_serialnumber)
-    - [BoardSerialNumber](https://sourceforge.net/p/cloverefiboot/wiki/SMBIOS#smbios_boardserialnumber)
-    - [BiosVersion](https://sourceforge.net/p/cloverefiboot/wiki/SMBIOS#smbios_biosversion)
-    - [BiosReleaseDate](https://sourceforge.net/p/cloverefiboot/wiki/SMBIOS#smbios_biosreleasedate)
-    - [BoardType](https://sourceforge.net/p/cloverefiboot/wiki/SMBIOS#smbios_boardtype)
-    - [Mobile](https://sourceforge.net/p/cloverefiboot/wiki/SMBIOS#smbios_mobile)
-    - [ChassisType](https://sourceforge.net/p/cloverefiboot/wiki/SMBIOS#smbios_chassistype)
-    - [ChassisAssetTag](https://sourceforge.net/p/cloverefiboot/wiki/SMBIOS#smbios_chassisassettag)
-    - [Trust](https://sourceforge.net/p/cloverefiboot/wiki/SMBIOS#smbios_trust)
-    - [Memory](https://sourceforge.net/p/cloverefiboot/wiki/SMBIOS#smbios_memory)
-    - [Slots](https://sourceforge.net/p/cloverefiboot/wiki/SMBIOS#smbios_slots)
+Parameter group for defining runtime variables affecting Apple services or Clover itself.
 
-- **[SystemParameters](https://sourceforge.net/p/cloverefiboot/wiki/SystemParameters)**
-    - [CustomUUID](https://sourceforge.net/p/cloverefiboot/wiki/SystemParameters#systemparameters_customuuid)
-    - [InjectSystemID](https://sourceforge.net/p/cloverefiboot/wiki/SystemParameters#systemparameters_injectsystemid)
-    - [BacklightLevel](https://sourceforge.net/p/cloverefiboot/wiki/SystemParameters#systemparameters_backlightlevel)
-    - [InjectKexts](https://sourceforge.net/p/cloverefiboot/wiki/SystemParameters#systemparameters_injectkexts)
-    - [NoCaches](https://sourceforge.net/p/cloverefiboot/wiki/SystemParameters#systemparameters_nocaches)
-    - [NvidiaWeb](https://sourceforge.net/p/cloverefiboot/wiki/SystemParameters#systemparameters_nvidiaweb)
+
+
+-----
+# MLB
+
+```
+<key>MLB</key>
+<string>XXXXXXXXXX</string>
+```
+
+Digits and letters, 17 in length, describing the motherboard's serial number. No special rule exists here. The best option is to choose a real serial number and to replace digits in the middle. For instance, write `…SLICE…` or whatever comes to your mind.
+
+-----
+# ROM
+
+```
+<key>ROM</key>
+<data>AAAAAAAA</data> OR <string>UseMacAddrX</string>
+```
+
+Twelve hexadecimal digits, often corresponding to the MAC address of the ethernet card. According to several reports this value can be random.
+
+*Since revision 3051 Clover can detect the LAN MAC address of an ethernet device and use it as ROM.*
+For UEFI, it will first check the UEFI protocol for LAN information, but for legacy it will attempt to get it from the hardware instead, and because this procedure is dangerous you'll need to enable the functionality by specifying the LAN device with: `UseMacAddr0` or `UseMacAddr1` (up to 4 devices are calculated but only 2 will be used).
+If `UseMacAddrX` is not set then the MAC address will not be tested for legacy; the UEFI method is safe and will always be tested.
+
+-----
+# CsrActiveConfig
+
+- Since revision r3259
+
+```
+<key>CsrActiveConfig</key>
+<string>0x3</string>
+```
+
+Controls System Integrity Protection (SIP), see [Wikipedia](https://en.wikipedia.org/wiki/System_Integrity_Protection).
+
+Relevant user options for SIP:
+
+- csr-active-config 0x0 = SIP Enabled (Default)
+- csr-active-config 0x3 = SIP Partially Disabled (Loads unsigned kexts)
+- csr-active-config 0x67 = SIP Disabled completely
+
+-----
+# BooterConfig
+
+- Since revision r3259
+
+<key>BooterConfig</key>
+<string>0x28</string>
+
+-----
+# MountEFI
+
+**Deprecated ! Not used since r2889.**
+
+```
+<key>MountEFI</key>
+<false/>
+```
+
+This parameter is connected to the startup script and passes the option to automatically mount the ESP (EFI System Partition) on each boot. For most people this will be useless. Thus it is recommended to disable it and - when needed - to enable the according option in CloverGUI.
+
+Alternatively you can specify the disk ID, for example `disk1` to mount a specific ESP on multi-disk systems.
+
+-----
+# LogEveryBoot
+
+**Deprecated ! Not used since r2889.**
+
+```
+<key>LogEveryBoot</key>
+<string>Yes</string>
+```
+
+The boot log is usually needed for debugging purposes only. It is recommended to turn this option off. Additionally you can specify the maximal amount of stored logs, for example `10`.
+
+-----
+# LogLineCount
+
+**Deprecated ! Not used since r2889.**
+
+```
+<key>LogLineCount</key>
+<string>3000</string>
+```
+
+## SMBIOS: ⇩
+
+<key>SMBIOS</key>
+<dict>
+...
+</dict>
+```
+
+This group of parameters is used to mask your PC as a Mac. Clover will do this task automatically based on the given processor, video card and signs of mobility. However, you may choose differently. Get the MacTracker application, choose a model you like and find matching values. Chameleon Wizard may help you with this task. There is not much to comment here, these values are not for beginners. If you know them - change them; otherwise leave it. Calculating them is mostly not possible.
+
+
+-----
+# ProductName
+
+
+```
+<key>ProductName</key>
+<string>MacBook1,1</string>
+```
+
+*SMBIOS.table1->ProductName*
+
+You can set only this value and Clover will adjust the rest of the parameters automatically according to the model, so you can leave them out. Otherwise your custom values will be preferred.
+
+Clover has built-in definitions for following models:
+
+- `MacBook1,1`
+- `MacBook2,1`
+- `MacBook4,1`
+- `MacBook5,2`
+- `MacBookPro5,1`
+- `MacBookPro8,1`
+- `MacBookPro8,3`
+- `MacBookPro9,2`
+- `MacBookAir3,1`
+- `MacBookAir5,2`
+- `Macmini2,1`
+- `Macmini5,1`
+- `Macmini6,2`
+- `iMac8,1`
+- `iMac10,1`
+- `iMac11,1`
+- `iMac11,2`
+- `iMac11,3`
+- `iMac12,1`
+- `iMac12,2`
+- `iMac13,1`
+- `iMac13,2`
+- `MacPro3,1`
+- `MacPro4,1`
+- `MacPro5,1`
+
+All other models require setting all fields manually.
+
+In case the model is not set, Clover will automatically choose one for you.
+
+Some parameters like `BoardSerialNumber` should be generated and specified manually to be unique though.
+
+-----
+# Family
+
+```
+<key>Family</key>
+<string>MacBookAir</string>
+```
+
+It is equal to model without model number.
+
+-----
+# SmUUID
+
+```
+<key>SmUUID</key>
+<string>00000000-0000-1000-8000-010203040506</string>
+```
+
+This is the UUID, which is written into the SMBIOS table. Apparently it makes sense to fill the last pairs of digits with the MAC address of your ethernet card. This UUID will also be used in case CustomUUID is missing. It also be used to initialize ROM RtVariable (use by iMessage) in case ROM is missing.
+
+-----
+# FirmwareFeatures
+
+```
+<key>FirmwareFeatures</key>
+<string>0xC0001403</string>
+```
+
+*SMBIOS.table128->FirmwareFeatures*
+
+These digits exceed the standard SMBIOS and are part of Apple's specification. Different real Macs show different values and no description of the meaning exists. The only clue is provided by the sources of the *bless* command:
+
+```
+  && (featureFlags & 0x00000001)) {
+  contextprintf(context, kBLLogLevelVerbose,  "Legacy mode suppported\n");
+```
+
+Therefore, we too need an odd number here.
+
+-----
+# SerialNumber
+
+```
+<key>SerialNumber</key>
+<string>W8000AAAAA</string>
+```
+
+Clover will use one specific value here per each model, which needs to be replaced by your own serial number. There are two formats of serial number, which one to use depends on the model. There are tools to generate a serial number for a given model, or it can be created manually, according to http://prasys.info/2009/11/understanding-mac-serial-number/ or something newer. The serial number used by Clover is most probably banned already.
+
+-----
+# BoardSerialNumber
+
+```
+<key>BoardSerialNumber</key>
+<string>C02032101R5DC771H</string>
+```
+
+*SMBIOS.table2->SerialNumber*
+
+Don't mix it with system serial number. Clover will use one specific value here, which needs to be replaced by your own serial number. It is required for working iCloud and iMessage services (initialize MLB RtVariable if missing). The length must be 17 digits, consisting of letters from the Latin alphabet and numbers. The serial number used by Clover is most probably banned already.
+
+-----
+# BiosVersion
+
+```
+<key>BiosVersion</key>
+<string>MB11.YACC.0061.53PH.B03</string>
+
+```
+
+We see only the first, third and fifth groups in System Profiler, but really we should specify the full Boot ROM version in config.
+
+-----
+# BiosReleaseDate
+
+```
+<key>BiosReleaseDate</key>
+<string></string>
+
+```
+
+It's the release date of Boot ROM specified in BiosVersion key.
+
+-----
+# BoardType
+
+```
+<key>BoardType</key>
+<integer>10</integer>
+
+```
+
+*SMBIOS.table2->BoardType*
+
+This parameter was introduced for the MacPro, which uses `11` (ProcessorBoard) instead of `10` (Motherboard), apparently for historical reasons. The effect is not clear, however it can be seen in *Profiler*.
+
+-----
+# Mobile
+
+```
+<key>Mobile</key>
+<true/>
+
+```
+
+Usually Clover will automatically detect the mobility of a system, e.g. if is powered by a battery, needs energy saving, or not. Change it to trick the system into thinking that a battery is not available, or otherwise.
+
+-----
+# ChassisType
+
+```
+<key>ChassisType</key>
+<string>0x10</string>
+
+```
+
+*SMBIOS.table3->Type*
+
+Used as an indirect indication for platform mobility. Here is a table according to SMBIOS standards:
+
+Type|Value :---|---: MiscChassisTypeOther|0x01 MiscChassisTypeUnknown|0x02 MiscChassisTypeDeskTop|0x03 MiscChassisTypeLowProfileDesktop|0x04 MiscChassisTypePizzaBox|0x05 MiscChassisTypeMiniTower|0x06 MiscChassisTypeTower|0x07 MiscChassisTypePortable|0x08 MiscChassisTypeLapTop|0x09 MiscChassisTypeNotebook|0x0A MiscChassisTypeHandHeld|0x0B MiscChassisTypeDockingStation|0x0C MiscChassisTypeAllInOne|0x0D MiscChassisTypeSubNotebook|0x0E MiscChassisTypeSpaceSaving|0x0F MiscChassisTypeLunchBox|0x10
+
+Clover will use a value according to the set Mac model, like it is used in real Macs. The effect, except mobility settings, is unclear.
+
+-----
+# ChassisAssetTag
+
+```
+<key>ChassisAssetTag</key>
+<string>LatitudeD420</string>
+
+```
+
+*SMBIOS.table3->AssetTag*
+
+This field is never used with real Macs. We can use it for our own purpose, for example in the *HWSensors* project.
+
+-----
+# Trust
+
+```
+<key>Trust</key>
+<true/>
+
+```
+
+Used to give priority to memory descriptor values found in SMBIOS or SPD. Change if your memory is described incorrectly in Mac. Default is `<true/>`.
+
+-----
+# Memory
+
+```
+<key>Memory</key>
+<dict>
+  <key>Channels</key>
+  <integer>2</integer> OR <string>1</string>
+  <key>SlotCount</key>
+  <integer>24</integer> OR <string>4</string>
+  <key>Modules</key>
+  <array>
+    <dict>
+      <key>Slot</key>
+      <integer>0</integer> OR <string>5</string>
+      <key>Size</key>
+      <integer>2048</integer> OR <string>4096</string>
+      <key>Frequency</key>
+      <integer>1600</integer> OR <string>1333</string>
+      <key>Vendor</key>
+      <string>Some Company</string>
+      <key>Part</key>
+      <string>123456ABCDEF</string>
+      <key>Serial</key>
+      <string>ABCDEF123456</string>
+      <key>Type</key>
+      <string>DDR/DDR2/DDR3</string>
+   </dict>
+  </array>
+</dict>
+
+```
+
+Inject custom memory module tables into SMBIOS if original SPD and SMBIOS provide incorrect or incomplete information.
+
+- `Channels` - Number of hardware channels supported by your memory chipset, usually two.
+
+- `SlotCount` - Total count of memory slots in your system. Max 24 (for now).
+
+- `Modules` - An array of INSTALLED modules, if your slot is empty don't include an entry for it.
+
+  For each module:
+
+- `Slot` - Physical slot location in which the module is installed.
+
+- `Size` - Size of the module in megabytes.
+
+- `Frequency` - Speed of the module in megahertz.
+
+- `Vendor` - Memory manufacturer name
+
+- `Part` - The part number identifier.
+
+- `Serial` - The module's serial number.
+
+- `Type` - The memory module's type.
+
+-----
+# Slots
+
+```
+<key>Slots</key>
+<array>
+  <dict>
+     <key>Device</key>
+     <string>ATI/NVidia/LAN/WIFI/Firewire</string>
+     <key>ID</key>
+     <integer>2</integer>
+     <key>Name</key>
+     <string>Device name</string>
+    <key>Type</key>
+    <integer>0</integer>
+  </dict>
+</array>
+
+```
+
+`AAPL,slot-name` injector. It allows you to add devices into System Profiler's PCI Cards section. This is a property that is usually injected by DSDT or property strings but this is a wrong way to go.
+
+The injection of this property requires `Name (_SUN, 0x02)` to be present in the device's DSDT section. You can set this to any one byte number but 0 and 1 because of compiler optimizations. If you don't use a custom DSDT you may instead set DSDT [Mask Fix](https://sourceforge.net/p/cloverefiboot/wiki/ACPI#DSDT-/-Fixes) bits for those devices. Sample:
+
+```
+Device (GIGE)
+{
+    Name (_ADR, 0x00050000)  // _ADR: Address
+    Name (_SUN, 0x02)  // _SUN: Slot User Number
+
+```
+
+- `Device` - For now it can only be one of these: ATI, NVidia, LAN, WIFI or Firewire.
+- `ID` - Must be the same number defined into your DSDT in `_SUN`.
+- `Name` - The string that you want to assign to `AAPL,slot-name`.
+- `Type` - Set to 0 for PCI, 1 for PCIe 1x, 2 for PCIe 2x, etc.
+
+## SystemParameters: ⇩
+
+```
+<key>SystemParameters</key>
+<dict>
+...
+</dict>
+```
+
+<h1>Table of Contents</h1>
+
+- [TOC]
+
+-----
+# CustomUUID
+
+```
+<key>CustomUUID</key>
+<string>511CE200-1000-4000-9999-010203040506</string>
+```
+
+Unique identification number of your computer. If not set, an automatically generated UUID will be used. Customise it with hexadecimal digits for full control over your hackintosh.
+
+**Do not use this example value. It is by far not unique, as there are enough fools who copied it already.**
+
+-----
+# InjectSystemID
+
+```
+<key>InjectSystemID</key>
+<false/>
+```
+
+The number described above can be injected differently and transformed by the OS into another ID. The aim is to provide an option for Chameleon users to replicate their UUID. Set to `<true/>` and change `CustomUUID` to match the UUID used with Chameleon found in registry at `IODeviceTree:/efi/platform`>`system-id`. Profiler will show a different UUID that will match the one generated with Chameleon.
+
+-----
+# BacklightLevel
+
+```
+<key>BacklightLevel</key>
+<string>0x0101</string>
+```
+
+Monitor brightness level. However, only few systems will be affected by this parameter. It also is read from NVRAM. By default a value given by the system is used. Specifying it in the configuration file will override it.
+
+-----
+# InjectKexts
+
+```
+<key>InjectKexts</key>
+<string>Detect/Yes/No</string> or <true/> or <false/>
+```
+
+This key defines the global policy regarding kext injection.
+
+- `Yes` or `<true/>` - Always inject kexts from */EFI/CLOVER/kexts/*
+- `No` or `<false/>`- Never inject kexts
+- `Detect` - Kexts from */EFI/CLOVER/kexts/* will be injected only if FakeSMC is not present in the kernelcache
+
+In case [Custom Entries](https://sourceforge.net/p/cloverefiboot/wiki/GUI#Custom-/-Entries) are defined, its own `InjectKexts` key will override this global one.
+
+-----
+# NoCaches
+
+```
+<key>NoCaches</key>
+<string>Yes/No</string> or <true/> or <false/>
+```
+
+If enabled, the cache will be skipped on each boot. And just like `InjectKexts`, this key defines the global rule, so the value defined on [Custom Entries](https://sourceforge.net/p/cloverefiboot/wiki/GUI#Custom-/-Entries) will override this one.
+
+-----
+# NvidiaWeb
+
+```
+<key>NvidiaWeb</key>
+<true/>
+```
+
+If key value is `true`, it will allow access to load and use Nvidia WebDriver kexts under the new MacOS systems (10.12.x).
