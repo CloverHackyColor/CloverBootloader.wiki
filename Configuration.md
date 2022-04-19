@@ -823,7 +823,7 @@ The boot loader will pause for 5 seconds after starting before automatically loa
 - `0` - GUI is not invoked, the OS is loaded instantly
 - `-1` - GUI is invoked, automatic OS loading is turned off
 
-Clover must have be able to find a default entry for it to automatically boot into an OS see [DefaultVolume](https://sourceforge.net/p/cloverefiboot/wiki/Boot#DefaultVolume) below.
+Clover must have be able to find a default entry for it to automatically boot into an OS, see below.
 
 *NOTE:* If the Timeout integer is set to `0`, hold any key when powering on to invoke the bootloader GUI.
 
@@ -854,7 +854,7 @@ OS X Startup Disk can be used to reboot into another volume, but for the followi
 <string>BOOTX64.efi</string>
 ```
 
-In addition to [DefaultVolume](https://sourceforge.net/p/cloverefiboot/wiki/Boot#DefaultVolume) above, the path of the loader can be specified as DefaultLoader. This provides more precise default entry selection for Volumes that have multiple Loaders. The value can be the complete path or a unique portion like like file name.
+In addition to [DefaultVolume]above, the path of the loader can be specified as DefaultLoader. This provides more precise default entry selection for Volumes that have multiple Loaders. The value can be the complete path or a unique portion like like file name.
 
 -----
 
