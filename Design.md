@@ -14,7 +14,6 @@ Note: At some point in the future, themes will no longer be included in the inst
 
 You can now get themes from the new [Clover Theme Repository](https://github.com/CloverHackyColor/CloverThemes) by either downloading them manually using the Terminal.
 
-Source code for the Clover Theme Manager can be found [here](http://sourceforge.net/p/cloverefiboot/themes/ci/master/tree/CloverThemeManagerApp/CloverThemeManager/).
 
 
 -----
@@ -148,7 +147,6 @@ Badges are small icons in the lower right corner of a loader entry. The initial 
 
 OffsetX and OffsetY set the number of pixels across and down from the top left corner of the OS device selection area and indicate where to draw the badge icon. Valid lowest value is 0, and the max valid value is calculated by subtracting the badge width (64px) from the with of the OS device selection area (Selection Big). If either value is larger than the result then the default position of the result is automatically set and the boot log will contain an entry similar to ‘User offset X nn is out of range’.
 
-![alt text](http://i44.tinypic.com/5lox8l.jpg)
 
 -----
 ## Banner
@@ -480,9 +478,6 @@ Then scalable fonts. AFAIK there can be SVG fonts.
 Moreover SVG can be animated.
 Meanwhile designers may started to draw vector themes. Welcome to new era!
 
-**Rev 4639**
-New design for Clover.prefPane, CloverUpdater, Clover Package and embedded theme. By Clovy.
-![img](https://www.insanelymac.com/forum/uploads/monthly_2018_08/1338494470_2018-08-0821_30_48.png.97c32e4e525a29ca530e436ad9e597b2.png)
 
 **Rev 4752**
 
@@ -502,17 +497,15 @@ It must have a namespace Clover to be ignored by other applications.
 	</radialGradient>
 ```
 
-So there is a result.
-Test square dithered with coarse level=1. As well as the sphere.
-While radial background with coarse=16
-![img](https://www.insanelymac.com/forum/uploads/monthly_2018_11/1531665861_2018-11-1121_22_58.png.4ac33caa67b9e65e33f78b17b456a325.png)
 
 **Rev 4779**
 
 Implemented bootcamp style for vector themes
 It looks like this:
 
-![img](https://www.insanelymac.com/forum/uploads/monthly_2018_11/714715847_2018-11-2722_02_11.png.d957a19e70e71c5a002393fb71371aae.png)
+<img width="400" alt="1" src="https://user-images.githubusercontent.com/6248794/163978148-fa1494f1-b36b-412f-ad47-bc3096ec8d2c.png">
+
+
 
 In `<clover:theme`...settings there will be:
 `BootCampStyle="1"`
@@ -534,6 +527,5 @@ Three big news with SVG support:
 ![v03hzKP](https://user-images.githubusercontent.com/6248794/163975884-9a656e77-660f-4a88-b395-30bb40e6c4b4.png)
 
 2. Vector theme can have animated main screen, Day/Night
-![cesium](https://user-images.githubusercontent.com/6248794/163977297-cb78cb19-6d81-467e-8c56-232d9e28a17f.gif)
-
+<img width="400" alt="1" src="https://user-images.githubusercontent.com/6248794/163851959-35c85d14-9eeb-497f-815f-8fe61d4a7014.gif">
 
