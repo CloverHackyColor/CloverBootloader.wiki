@@ -8,19 +8,14 @@ A theme represents elements of a design: a banner, a background, icons, buttons,
 
 Some themes are currently bundled with the installer package. You can install them all and later set which one you want to use.
 
-![img](http://f.cl.ly/items/1R3r0C0I40372A3a1E2z/clover_installer_6.jpg)
+![Screen Shot 2022-04-19 at 5 26 29 AM](https://user-images.githubusercontent.com/6248794/163973574-36a91a70-0868-4b5d-a593-999a037f26eb.png)
 
 Note: At some point in the future, themes will no longer be included in the installer and instead Clover will be shipped with a single embedded theme (which it already has).
 
-You can now get themes from the new [Clover Theme Repository](http://sourceforge.net/p/cloverefiboot/themes/ci/master/tree/) by either downloading them manually using the Terminal or through the new Clover Theme Manager for OS X which is currently being developed. This Clover Theme Manager can view, install/uninstall and update themes directly from the new Clover theme repository.
-
-![img](http://i60.tinypic.com/szxszr.jpg)
+You can now get themes from the new [Clover Theme Repository](https://github.com/CloverHackyColor/CloverThemes) by either downloading them manually using the Terminal.
 
 Source code for the Clover Theme Manager can be found [here](http://sourceforge.net/p/cloverefiboot/themes/ci/master/tree/CloverThemeManagerApp/CloverThemeManager/).
 
-You can currently download latest builds from the following forum topic * [insanelymac](http://www.insanelymac.com/forum/topic/302674-clover-theme-manager/)
-
-You can also get a quick overview of all available themes at our [Theme database](https://clover-wiki.zetam.org/Theme-database). However it's now encouraged for all theme designers to use the [Clover Theme Repository](http://sourceforge.net/p/cloverefiboot/themes/ci/master/tree/) for their existing and new themes.
 
 -----
 # Creating a theme
