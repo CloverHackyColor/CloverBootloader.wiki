@@ -4581,5 +4581,83 @@ Device (GIGE)
 - `ID` - Must be the same number defined into your DSDT in `_SUN`.
 - `Name` - The string that you want to assign to `AAPL,slot-name`.
 - `Type` - Set to 0 for PCI, 1 for PCIe 1x, 2 for PCIe 2x, etc.
+```
+
+## SystemParameters: ⇩
 
 
+SystemParameters
+
+```
+<key>SystemParameters</key>
+<dict>
+...
+</dict>
+```
+
+# CustomUUID
+
+```
+<key>CustomUUID</key>
+<string>511CE200-1000-4000-9999-010203040506</string>
+```
+
+Unique identification number of your computer. If not set, an automatically generated UUID will be used. Customise it with hexadecimal digits for full control over your hackintosh.
+
+**Do not use this example value. It is by far not unique, as there are enough fools who copied it already.**
+
+-----
+# InjectSystemID
+
+```
+<key>InjectSystemID</key>
+<false/>
+```
+
+The number described above can be injected differently and transformed by the OS into another ID. The aim is to provide an option for Chameleon users to replicate their UUID. Set to `<true/>` and change `CustomUUID` to match the UUID used with Chameleon found in registry at `IODeviceTree:/efi/platform`>`system-id`. Profiler will show a different UUID that will match the one generated with Chameleon.
+
+-----
+# BacklightLevel
+
+```
+<key>BacklightLevel</key>
+<string>0x0101</string>
+```
+
+Monitor brightness level. However, only few systems will be affected by this parameter. It also is read from NVRAM. By default a value given by the system is used. Specifying it in the configuration file will override it.
+
+-----
+# InjectKexts
+
+```
+<key>InjectKexts</key>
+<string>Detect/Yes/No</string> or <true/> or <false/>
+```
+
+This key defines the global policy regarding kext injection.
+
+- `Yes` or `<true/>` - Always inject kexts from */EFI/CLOVER/kexts/*
+- `No` or `<false/>`- Never inject kexts
+- `Detect` - Kexts from */EFI/CLOVER/kexts/* will be injected only if FakeSMC is not present in the kernelcache
+
+In case [Custom Entries](https://sourceforge.net/p/cloverefiboot/wiki/GUI#Custom-/-Entries) are defined, its own `InjectKexts` key will override this global one.
+
+-----
+# NoCaches
+
+```
+<key>NoCaches</key>
+<string>Yes/No</string> or <true/> or <false/>
+```
+
+If enabled, the cache will be skipped on each boot. And just like `InjectKexts`, this key defines the global rule, so the value defined on [Custom Entries](https://sourceforge.net/p/cloverefiboot/wiki/GUI#Custom-/-Entries) will override this one.
+
+-----
+# NvidiaWeb
+
+```
+<key>NvidiaWeb</key>
+<true/>
+```
+
+If key value is `true`, it will allow access to load and use Nvidia WebDriver kexts under the new MacOS systems (10.12.x).
