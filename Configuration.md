@@ -77,7 +77,7 @@ However, this does not work on every system and you can alternatively use `0x0CF
 Last but not least you can set them to `0x0`/`0x0` to allow the use of default FACP values. If not present, the default values states above will be used instead.
 
 -----
-# smartUPS
+* smartUPS
 
 ```
 <key>smartUPS</key>
@@ -91,7 +91,7 @@ Value|Type|Power supply type :---|:---|:--- 1|Desktop|AC 2|Mobile|Battery 3|Serv
 Clover will choose between 1 and 2 according to the mobility bit and according to the `Mobile` parameter in SMBIOS. It is, for example, possible to fake a mobile MacMini. Value 3 will be chosen if this parameter is enabled.
 
 -----
-# PatchAPIC
+* PatchAPIC
 
 ```
 <key>PatchAPIC</key>
@@ -101,7 +101,7 @@ Clover will choose between 1 and 2 according to the mobility bit and according t
 Some systems can either be started using the kernel parameter `cpus=1`, or by using a patched kernel (Lapic NMI). It turns out that in these case the table MADT is incomplete and missing the NMI section. Enabling this parameter will cause Clover to automatically correct this table. If the table already is complete, then nothing will be changed.
 
 -----
-# HaltEnabler
+* HaltEnabler
 
 ```
 <key>HaltEnabler</key>
@@ -111,7 +111,7 @@ Some systems can either be started using the kernel parameter `cpus=1`, or by us
 It works as OpenHaltRestart, clearing SLP_SMI_EN at start of OSX system.
 
 -----
-# UseSystemIO
+* UseSystemIO
 ```
 <key>UseSystemIO</key>
 <true>
@@ -125,7 +125,7 @@ Register (SystemIO,
 ```
 
 -----
-# DSDT
+* DSDT
 
 ```
 <key>DSDT</key>
@@ -137,7 +137,7 @@ Register (SystemIO,
 Parameter group affecting DSDT.
 
 -----
-## DSDT / Name
+** DSDT / Name
 
 ```
 <key>Name</key>
@@ -147,7 +147,7 @@ Parameter group affecting DSDT.
 File name of the binary DSDT file to load and inject.
 
 -----
-## DSDT / FixMask
+** DSDT / FixMask
 
 **Deprecated! Replaced by Fixes.**
 
@@ -188,7 +188,7 @@ Alternatively you can use the [mask calculator](http://www.projectosx.com/forum/
 See [Fixing DSDT](https://sourceforge.net/p/cloverefiboot/wiki/Fixing-DSDT) for a detailed description of these options.
 
 -----
-## DSDT / Fixes
+** DSDT / Fixes
 
 ```
 <key>Fixes</key>
@@ -357,7 +357,7 @@ A trick to assign keys to reduce/increase brightness:
 New fix for compatibility with Windows 7 SP1 (Windows 2009). It should gives OSYS=0x7D9.
 
 -----
-## DSDT / Patches
+** DSDT / Patches
 
 Binary DSDT patching
 
@@ -462,7 +462,7 @@ Scope(\_SB)
 ```
 
 -----
-## DSDT / DropOEM_DSM
+** DSDT / DropOEM_DSM
 
 ```
 <key>DropOEM_DSM</key>
@@ -508,7 +508,7 @@ Alternatively if you only need to drop the _DSM for certain devices, you can sel
 ```
 
 -----
-## DSDT / SlpSmiAtWake
+** DSDT / SlpSmiAtWake
 
 ```
 <key>SlpSmiAtWake</key>
@@ -518,7 +518,7 @@ Alternatively if you only need to drop the _DSM for certain devices, you can sel
 It adds SLP_SMI_EN=0 at every wake. It may help solve sleep and shutdown issues on UEFI boot.
 
 -----
-## DSDT / SuspendOverride
+** DSDT / SuspendOverride
 
 
 ```
@@ -529,7 +529,7 @@ It adds SLP_SMI_EN=0 at every wake. It may help solve sleep and shutdown issues 
 Influences the DSDT patch `FixShutdown_0004` and extends the fix from state 5 to 3, 4 and 5 (sleep and suspend).
 
 -----
-## DSDT / ReuseFFFF
+** DSDT / ReuseFFFF
 
 ```
 <key>ReuseFFFF</key>
@@ -539,7 +539,7 @@ Influences the DSDT patch `FixShutdown_0004` and extends the fix from state 5 to
 Some OEM DSDT contains some device with `Name (_ADR, 0xFFFF)`. This is a big problem as I can convert it to ADR=0 and inject properties but this is dangerous patch, it may lead to panic on IOPCIFamily.kext. So this key is proposed which will convert this device to (ADR, 0) and reused for injection. (FakeID for example)
 
 -----
-## DSDT / Rtc8Allowed
+** DSDT / Rtc8Allowed
 
 ```
 <key>Rtc8Allowed</key>
@@ -549,7 +549,7 @@ Some OEM DSDT contains some device with `Name (_ADR, 0xFFFF)`. This is a big pro
 Some users claim that RTC length may be 8 bytes without CMOS reset, but others claim that the reset is still occurring. For those who wants len=8 it should be set to true. Default is false.
 
 -----
-# SSDT
+* SSDT
 ```
 <key>SSDT</key>
 <dict>
@@ -560,7 +560,7 @@ Some users claim that RTC length may be 8 bytes without CMOS reset, but others c
 Parameter group affecting SSDTs.
 
 -----
-## SSDT / DropOem
+** SSDT / DropOem
 ```
 <key>DropOem</key>
 <true/>
@@ -569,7 +569,7 @@ Parameter group affecting SSDTs.
 Drops all internal SSDT tables to avoid conflicts when generating an SSDT for your processor, which contains P- and C-States. Clover can do this automatically or you can specify an external file, which will be loaded from EFI/OEM/[model]/ACPI/patched.
 
 -----
-## SSDT / Generate
+** SSDT / Generate
 ```
 <key>Generate</key>
 <false/>
@@ -578,7 +578,7 @@ Drops all internal SSDT tables to avoid conflicts when generating an SSDT for yo
 Generate an SSDT with p-states and c-states.
 
 -----
-### SSDT / Generate / CStates
+*** SSDT / Generate / CStates
 ```
 <key>Generate</key>
 <dict>
@@ -592,7 +592,7 @@ Besides, Clover already has obtained the processor type and core count.
 Not using this parameter will result in following error message:`ACPI_SMC_PlatformPlugin::pushCPU_CSTData - _CST evaluation failed.`
 
 -----
-### SSDT / Generate / PStates
+*** SSDT / Generate / PStates
 
 ```
 <key>Generate</key>
@@ -610,7 +610,7 @@ Automatic SSDT table generation, which extends the processor section with *_PPC*
   `PLimitDict`, `UnderVoltStep` and `Turbo` will be taken into consideration when generated this array.
 
 -----
-## SSDT / EnableC2
+** SSDT / EnableC2
 
 ```
 <key>EnableC2</key>
@@ -620,7 +620,7 @@ Automatic SSDT table generation, which extends the processor section with *_PPC*
 This key allows you to enable the C2 states generator. Disabled by default.
 
 -----
-## SSDT / EnableC4
+** SSDT / EnableC4
 
 ```
 <key>EnableC4</key>
@@ -630,7 +630,7 @@ This key allows you to enable the C2 states generator. Disabled by default.
 This key allows you to enable the C4 states generator. Disabled by default.
 
 -----
-## SSDT / EnableC6
+** SSDT / EnableC6
 
 ```
 <key>EnableC6</key>
@@ -640,7 +640,7 @@ This key allows you to enable the C4 states generator. Disabled by default.
 This key allows you to enable the C6 states generator.
 
 -----
-## SSDT / EnableC7
+** SSDT / EnableC7
 
 
 ```
@@ -651,7 +651,7 @@ This key allows you to enable the C6 states generator.
 This key allows you to enable the C7 states generator. Disabled by default.
 
 -----
-## SSDT / PLimitDict
+** SSDT / PLimitDict
 
 ```
 <key>PLimitDict</key>
@@ -672,7 +672,7 @@ They will be discussed later.
 Other CPUs may need other values. This value has a reversed effect on a Core2Quad for instance. The optimal value is `1` in this case. It may be a DSDT error, though.
 
 -----
-## SSDT / UnderVoltStep
+** SSDT / UnderVoltStep
 
 ```
 <key>UnderVoltStep</key>
@@ -682,7 +682,7 @@ Other CPUs may need other values. This value has a reversed effect on a Core2Qua
 This parameter lowers the CPU voltage and indirectly affects the temperature. Possible values are `0`, `1`, `2`, etc. Clover will only allow sane values, meaning it is safe to increase this value until the CPU stops working correctly.
 
 -----
-## SSDT / MinMultiplier
+** SSDT / MinMultiplier
 
 ```
 <key>MinMultiplier</key>
@@ -692,7 +692,7 @@ This parameter lowers the CPU voltage and indirectly affects the temperature. Po
 Minimal CPU multiplier. Usually a value of 16 is ported, resulting in a frequency of 1600 MHz but you should use lower values when using SpeedStep, like `8` or even `7`.
 
 -----
-## SSDT / MaxMultiplier
+** SSDT / MaxMultiplier
 
 ```
 <key>MaxMultiplier</key>
@@ -702,7 +702,7 @@ Minimal CPU multiplier. Usually a value of 16 is ported, resulting in a frequenc
 Introduces as an analogy to the minimal multiplier but not really necessary. It is not advised to set it.
 
 -----
-# DropTables
+* DropTables
 
 ```
 <key>DropTables</key>
@@ -748,7 +748,7 @@ Additionally, now you can drop tables by their length. Why? Because we found Ace
 ```
 
 -----
-# FixHeaders
+* FixHeaders
 **Rev 4427-4429**
 
 FixHeaders should be in common ACPI section, it is not DSDT-only fix.
