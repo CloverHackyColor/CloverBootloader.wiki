@@ -1017,15 +1017,119 @@ If False then the value is zero and it will be copied by kernel into the image.
 
 </details>
 
--  **[CPU](https://sourceforge.net/p/cloverefiboot/wiki/CPU)**
-    - [FrequencyMHz](https://sourceforge.net/p/cloverefiboot/wiki/CPU#cpu_frequencymhz)
-    - [BusSpeedkHz](https://sourceforge.net/p/cloverefiboot/wiki/CPU#cpu_busspeedkhz)
-    - [QPI](https://sourceforge.net/p/cloverefiboot/wiki/CPU#cpu_qpi)
-    - [Type](https://sourceforge.net/p/cloverefiboot/wiki/CPU#cpu_type)
-    - [Latency](https://sourceforge.net/p/cloverefiboot/wiki/CPU#cpu_latency)
-    - [C2](https://sourceforge.net/p/cloverefiboot/wiki/CPU#cpu_c2)
-    - [C4](https://sourceforge.net/p/cloverefiboot/wiki/CPU#cpu_c4)
-    - [C6](https://sourceforge.net/p/cloverefiboot/wiki/CPU#cpu_c6)
+## CPU: ⇩
+<details> 
+  <summary>View CPU</summary>
+
+```
+<key>CPU</key>
+<dict>
+...
+</dict>
+```
+
+This group of parameters helps with CPU definitions in case the internal algorithms fail.
+
+
+
+----
+* FrequencyMHz
+
+```
+<key>FrequencyMHz</key>
+<string>3200</string>
+```
+
+CPU base frequency in MHz. Usually Clover will get it from DMI, however if it is not accurate, you can override it. **A wrong value can cause system instability - synchronisation issues, slowness etc. It is recommended not use this parameter at all.**
+
+Most probably this parameter will be excluded in coming revisions due to its dangerous and harmful nature.
+
+----
+* BusSpeedkHz
+
+```
+<key>BusSpeedkHz</key>
+<string>133330</string>
+```
+
+Bus speed in kHz. Very important value for a stable system. It is passed from the boot loader to the kernel. **If this value is not correct, the kernel will not start at all. If it is slightly incorrect, clock issues may arise and the system will behave in a strange way.**
+
+An automatic detection was introduced with revision 1060, which relies on the ACPI timer producing much more accurate values than the ones stored in DMI.
+
+DMI stores this value in MHz, which is not accurate in contrast to a value calculated from CPU frequency. You can choose a more accurate value, if needed. For example my DMI has a value of 100 MHz, however manually overriding it to a value of 99790 kHz produced better clocks.
+Some vendors use a different meaning for BusSpeed and FSBSpeed and use values four times bigger in the BIOS. You can distinguish them according to the scale: either it is from 100 MHz to 400 MHz or it matches the formula CPUFrequency=RailFrequency*CPUMultiplier.
+If ASUS uses a rail frequency of 1600 MHz and a multiplier of 8, the formula does not work - a CPU with 12,8 GHz does not exist; a division into 4 is required.
+
+Attention: UEFI booting will produce an inaccurate value. It is recommended manually specify the value, which is calculated more accurately during a boot with Clover EFI.
+
+----
+* QPI
+
+```
+<key>QPI</key>
+<string>4800</string>
+```
+
+System Profiler calls it *Processor Bus Speed* or *Bus Speed*. Chameleon has an algorithm for calculating this value for Nehalem CPUs (, which is however not correct). Clover has a corrected algorithm according to Intel data sheets. AppleSmbios sources describe two variants: either SMBIOS already contains this value as specified by the vendor, or it is calculated by the formulae BusSpeed*4. After a long argument this value was sourced into the configuration file - write what you want (in MHz). This is a purely cosmetic value. Apparently this value only makes sense for Nehalems, the rest should use the formula stated above - or nothing at all.
+
+Note: Real Mac’s report a hw.busfrequency = 100000000
+
+To achieve that with Clover here’s what to do:
+1 - Drop SMBIOS table type 132 for Sandy Bridge and newer CPU’s. Clover does this if you set QPI to a string value of 0.
+2 - Set SMBIOS table type 4->ExternalClock to 0 (or 25Mhz as a real Mac). This currently has to be done in the source code and re-compile Clover.
+
+If you don’t do step 2 then for Sandy Bridge and newer CPU’s, AppleSMBIOS.kext will multiply any non zero values reported by SMBIOS table type 4 -> External Clock by 4. [See DHP’s posts for ref.](http://www.insanelymac.com/forum/topic/253642-dsdt-for-asus-p8p67-m-pro/?p=1679440)
+
+----
+* Type
+```
+<key>Type</key>
+<string>0x0201</string>
+```
+
+This result of this value can only be found in Apple's specification and it is used in the window *About this Mac*, which is displaying the according processor name. Otherwise "Unknown CPU" will be displayed. An invocation of CPUID was not possible due to PowerPC and due to Apple's different view of the world SMBIOS table 4 is not used either. Clover knows most values but due to the fact that hardware development does not stand still, you can specify this value. Again, this is purely cosmetic.
+
+----
+* Latency
+```
+<key>Latency</key>
+<string>0x03E9</string>
+```
+
+This parameter value represents the C3 entry latency issued when entering C3 state. The critical value is `0x3E8`(1000). A lower value will allow SpeedStep, a higher one will not allow it. Real Macs always use `0x3E9`, meaning SpeedStep is not turned on. Decide for yourself what you need.
+Notebook users should use `0x00FA` to enable power management.
+
+----
+* C2
+
+```
+<key>C2</key>
+<true/>
+```
+
+Enable C2 state.
+
+----
+* C4
+
+```
+<key>C4</key>
+<true/>
+```
+
+Enable C4 state.
+
+----
+* C6
+
+```
+<key>C6</key>
+<true/>
+```
+
+Enable C6 state.
+
+</details>
 
 - **[Devices](https://sourceforge.net/p/cloverefiboot/wiki/Devices)**
     - [Inject](https://sourceforge.net/p/cloverefiboot/wiki/Devices#devices_inject)
