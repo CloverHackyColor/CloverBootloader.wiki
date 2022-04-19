@@ -3396,7 +3396,7 @@ If the automatically scan entries are not enough you can add your own custom boo
 - `VolumeType` - The type of volume you want your custom entry to match. Can be a string with one type or an array with multiple types. Valid volume types are `Internal`, `External`, `Optical` and `FireWire`.
 - `Path` - Location to scan for the efi loader.
 - `Arguments` - Arguments that are to be passed to the loader. Overides the default boot arguments in [Boot / Arguments](https://sourceforge.net/p/cloverefiboot/wiki/Boot#Arguments).
-- `AddArguments` - Adds to the [default boot arguments](https://sourceforge.net/p/cloverefiboot/wiki/Boot#Arguments). For a SubEntry it adds to the arguments of the main entry.
+- `AddArguments` - Adds to the [default boot arguments](https://github.com/CloverHackyColor/CloverBootloader/wiki/Configuration#boot-). For a SubEntry it adds to the arguments of the main entry.
 - `Title` - Changes the display title. Uses the format "`Boot <Title> from <VolumeName>`"
 - `FullTitle` - Sets the display title to only "`<FullTitle>`" without any format.
 - `Image` - Path to a custom image file. Search path is root directory of entry volume, theme directory, clover directory, clover volume root directory, and finally os icon names.
@@ -3409,7 +3409,7 @@ If the automatically scan entries are not enough you can add your own custom boo
 - `Kernel` - Set the linux kernel scan priority. If this option is not supplied Clover will show all kernels found. Valid options are `Newest`, `Oldest`, `First`, `Last`, `MostRecent`, `Earliest`. For `LinuxKernel` type entries.
 - `Type` - The type of OS that is being scanned for. Valid types are `OSX`, `OSXInstaller`, `OSXRecovery`, `Windows`, `Linux`, `LinuxKernel`. If Type is not one of these it will be treated as all types.
 - `BootBgColor` - Specifies the boot screen's background color. For `OSX`, `OSXInstaller` and `OSXRecovery` type entries.
-- `CustomLogo` - Defines the boot screen logo style. For further information read [Boot / CustomLogo](https://sourceforge.net/p/cloverefiboot/wiki/Boot#CustomLogo)
+- `CustomLogo` - Defines the boot screen logo style. For further information read [Boot / CustomLogo](https://github.com/CloverHackyColor/CloverBootloader/wiki/Configuration#boot-)
 - `SubEntries` - (Default:true) Disables the default sub entries if set to false. Can also be used to create custom sub entries using the same structure as a main entry, any settings that aren't set in the sub entry will be inherited from the main entry.
 - `KernelAndKextPatches` - Uses the same hierarchy and offers the same functionality found in [KernelAndKextPatches](https://sourceforge.net/p/cloverefiboot/wiki/KernelAndKextPatches), so you can selectively apply patches for each entry. Only works with revision 2797 or higher.
 
