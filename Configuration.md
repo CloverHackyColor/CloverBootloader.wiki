@@ -3997,7 +3997,7 @@ Eliminates kernel panics related to an unsupported CPU like Yonah, Atom or Haswe
 <string>0x010676</string>
 ```
 
-Fake CPUID is intended to be a replacement for the [Kernel CPU](https://sourceforge.net/p/cloverefiboot/wiki/KernelAndKextPatches#KernelCpu) patch. It influences the kernel and AppleCPUPowerManagement as well.
+Fake CPUID is intended to be a replacement for the [KernelCPU](https://github.com/CloverHackyColor/CloverBootloader/wiki/Configuration#kernelandkextpatches-) patch. It influences the kernel and AppleCPUPowerManagement as well.
 
 If you want to install OSX with an unsupported CPU then you'll need to fake its ID to avoid kernel panics. Useful if you're trying to install OSX with an Atom CPU, or 10.7.2 with an IvyBridge CPU.
 
