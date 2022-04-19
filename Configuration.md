@@ -48,7 +48,7 @@ Now clover-genconfig is able to produce all your injection keys used at last suc
 ------
 # Config.plist structure
 
-## ACPI: ⬇︎
+## ACPI: ⇩
 <details> 
   <summary>View ACPI</summary>
 ```
