@@ -531,6 +531,9 @@ Three big news with SVG support:
 
 1. Image can contain text
 
-![img](https://www.insanelymac.com/forum/uploads/monthly_2018_12/1729886588_ScreenShot2018-12-03at19_08_59.png.a36556cf34e7dccaf2324eed65ff8afb.png)
-2. Images can be constructed with `<symbol>`. The picture above
-3. Vector theme can have animated main screen. The first one in BGM_SVG by Blackosx.
+![v03hzKP](https://user-images.githubusercontent.com/6248794/163975884-9a656e77-660f-4a88-b395-30bb40e6c4b4.png)
+
+2. Vector theme can have animated main screen, Day/Night
+![cesium](https://user-images.githubusercontent.com/6248794/163977297-cb78cb19-6d81-467e-8c56-232d9e28a17f.gif)
+
+
