@@ -766,7 +766,7 @@ Old setting inside DSDT fixes remains for backward compatibility but I recommend
 
 ## Boot: ⇩
 <details> 
-  <summary>View BootI</summary>
+  <summary>View Boot</summary>
 
 * Arguments
 
