@@ -63,7 +63,7 @@ Parameter group affecting various corrections of ACPI tables. This is a rather c
 
 
 -----
-# ResetAddress and ResetValue
+* ResetAddress and ResetValue
 
 ```
 <key>ResetAddress</key>
