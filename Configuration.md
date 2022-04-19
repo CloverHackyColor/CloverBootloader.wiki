@@ -836,7 +836,8 @@ Clover must have be able to find a default entry for it to automatically boot in
 <string>MacHDD</string>
 ```
 
-DefaultVolume is used to specify which entry is the default boot entry in Clover GUI. See also [DefaultLoader](https://sourceforge.net/p/cloverefiboot/wiki/Boot#DefaultLoader). It can be set to:
+DefaultVolume is used to specify which entry is the default boot entry in Clover GUI. See also [DefaultLoader]. 
+It can be set to:
 
 - Volume Name - The name of the volume. E.g. `Macintosh`.
 - GUID - Globally Unique ID of the volume shown in Clover's boot, preboot or debug log. E.g. `57272A5A-7EFE-4404-9CDA-C33761D0DB3C`.
