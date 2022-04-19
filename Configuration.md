@@ -185,7 +185,6 @@ To calculate the mask you can use the Calculator app, switch into Programmer vie
 
 Alternatively you can use the [mask calculator](http://www.projectosx.com/forum/index.php?s=&showtopic=2562&view=findpost&p=19999) by cVaD.
 
-See [Fixing DSDT](https://sourceforge.net/p/cloverefiboot/wiki/Fixing-DSDT) for a detailed description of these options.
 
 -----
 ## DSDT / Fixes
@@ -340,7 +339,6 @@ For backward compatibility Clover will check for the bit `NewWay_80000000 `. If 
 - `AddPNLF_1000000`
     **Rev 4195**
 Set backlight control for Nvidia mobile cards.
-![img](https://www.insanelymac.com/forum/uploads/monthly_09_2017/post-112217-0-61597600-1504730446_thumb.png)
 In my case there are:
 DSDT_FIX: AddPNLF_1000000
 OEM SSDT NvdTable, but _DSM -> ZDSM corrected by Clover. No new _DSM
@@ -3400,7 +3398,7 @@ If the automatically scan entries are not enough you can add your own custom boo
 - `BootBgColor` - Specifies the boot screen's background color. For `OSX`, `OSXInstaller` and `OSXRecovery` type entries.
 - `CustomLogo` - Defines the boot screen logo style. For further information read [Boot / CustomLogo](https://github.com/CloverHackyColor/CloverBootloader/wiki/Configuration#boot-)
 - `SubEntries` - (Default:true) Disables the default sub entries if set to false. Can also be used to create custom sub entries using the same structure as a main entry, any settings that aren't set in the sub entry will be inherited from the main entry.
-- `KernelAndKextPatches` - Uses the same hierarchy and offers the same functionality found in [KernelAndKextPatches](https://sourceforge.net/p/cloverefiboot/wiki/KernelAndKextPatches), so you can selectively apply patches for each entry. Only works with revision 2797 or higher.
+- `KernelAndKextPatches` - Uses the same hierarchy and offers the same functionality found in [KernelAndKextPatches](https://github.com/CloverHackyColor/CloverBootloader/wiki/Configuration#kernelandkextpatches-), so you can selectively apply patches for each entry. Only works with revision 2797 or higher.
 
 ------
 ## Custom / Legacy
@@ -3474,8 +3472,6 @@ More explanation will come.
 **Rev 4222**
 Tested on Dell Latitude E6430 which can be powered with Optimus enabled or disabled in BIOS. 
 
-In Clover GUI, it will look like this:
-![img](https://www.insanelymac.com/forum/uploads/monthly_09_2017/post-112217-0-82701800-1506400827_thumb.png)
 
 The criteria is a number of videocard found.
 2 = Embedded Intel + Discrete == "Intel"
@@ -3507,7 +3503,6 @@ You can fix issues below if use this key:
 ```
 
 1. mixed language in restart popup after updating macOS.
-![img](https://www.insanelymac.com/forum/uploads/monthly_01_2018/post-980913-0-60167100-1515557218_thumb.png)
 
 2. always keep english when updating macOS in recovery despite to user already use other language in macOS.
 
@@ -3528,8 +3523,7 @@ A possibility to choose between **Light** and **Dark** embedded themes
 Possible values Dark/Light/<s>SVG</s> /Daytime
 
 The result:
-![img](https://www.insanelymac.com/forum/uploads/monthly_2018_08/899048294_2018-08-1023_56_44.png.3d0affada5ebc0cfcaba26d26f24495c.png)
-
+<img width="400" alt="1" src="https://user-images.githubusercontent.com/6248794/163851959-35c85d14-9eeb-497f-815f-8fe61d4a7014.gif">
 -----
 # Daytime Support
 
@@ -3568,7 +3562,6 @@ By default I set command line as `"log=0" `it means you will not see long output
 
 The setting can be changed in` Clover GUI`> `Options`> `System Parameters`
 
-![img](https://www.insanelymac.com/forum/uploads/monthly_2018_12/screenshot15.png.7f835fee81a239cff91ececf33e6460b.png)
 
 -----
 # PlayAsync
@@ -3597,7 +3590,8 @@ To switch edit config.plist
 
 There is interface in Clover GUI to tune startup sound parameters.
 
-![img](https://www.insanelymac.com/forum/uploads/monthly_2019_01/screenshot4.png.b51dbcca33e3dbce4c5312c606f10bf7.png)
+![screen](https://user-images.githubusercontent.com/6248794/164117873-44c37912-402b-4afc-82aa-600494ecf2b5.png)
+
 
 Computer will play a sound before enter Clover GUI. To do this you have to
 
@@ -3980,7 +3974,7 @@ Eliminates kernel panics related to an unsupported CPU like Yonah, Atom or Haswe
 <string>0x010676</string>
 ```
 
-Fake CPUID is intended to be a replacement for the [KernelCPU](https://github.com/CloverHackyColor/CloverBootloader/wiki/Configuration#kernelandkextpatches-) patch. It influences the kernel and AppleCPUPowerManagement as well.
+Fake CPUID is intended to be a replacement for the [KernelCPU](https://github.com/CloverHackyColor/CloverBootloader/wiki/Configuration#kernelcpu) patch. It influences the kernel and AppleCPUPowerManagement as well.
 
 If you want to install OSX with an unsupported CPU then you'll need to fake its ID to avoid kernel panics. Useful if you're trying to install OSX with an Atom CPU, or 10.7.2 with an IvyBridge CPU.
 
@@ -4567,7 +4561,7 @@ Inject custom memory module tables into SMBIOS if original SPD and SMBIOS provid
 
 `AAPL,slot-name` injector. It allows you to add devices into System Profiler's PCI Cards section. This is a property that is usually injected by DSDT or property strings but this is a wrong way to go.
 
-The injection of this property requires `Name (_SUN, 0x02)` to be present in the device's DSDT section. You can set this to any one byte number but 0 and 1 because of compiler optimizations. If you don't use a custom DSDT you may instead set DSDT [Mask Fix](https://sourceforge.net/p/cloverefiboot/wiki/ACPI#DSDT-/-Fixes) bits for those devices. Sample:
+The injection of this property requires `Name (_SUN, 0x02)` to be present in the device's DSDT section. You can set this to any one byte number but 0 and 1 because of compiler optimizations. If you don't use a custom DSDT you may instead set DSDT [Mask Fix](https://github.com/CloverHackyColor/CloverBootloader/wiki/Configuration#dsdt--fixes) bits for those devices. Sample:
 
 ```
 Device (GIGE)
@@ -4640,7 +4634,7 @@ This key defines the global policy regarding kext injection.
 - `No` or `<false/>`- Never inject kexts
 - `Detect` - Kexts from */EFI/CLOVER/kexts/* will be injected only if FakeSMC is not present in the kernelcache
 
-In case [Custom Entries](https://sourceforge.net/p/cloverefiboot/wiki/GUI#Custom-/-Entries) are defined, its own `InjectKexts` key will override this global one.
+In case [Custom Entries](https://github.com/CloverHackyColor/CloverBootloader/wiki/Configuration#custom--entries) are defined, its own `InjectKexts` key will override this global one.
 
 -----
 # NoCaches
@@ -4650,7 +4644,7 @@ In case [Custom Entries](https://sourceforge.net/p/cloverefiboot/wiki/GUI#Custom
 <string>Yes/No</string> or <true/> or <false/>
 ```
 
-If enabled, the cache will be skipped on each boot. And just like `InjectKexts`, this key defines the global rule, so the value defined on [Custom Entries](https://sourceforge.net/p/cloverefiboot/wiki/GUI#Custom-/-Entries) will override this one.
+If enabled, the cache will be skipped on each boot. And just like `InjectKexts`, this key defines the global rule, so the value defined on [Custom Entries](https://github.com/CloverHackyColor/CloverBootloader/wiki/Configuration#custom--entries) will override this one.
 
 -----
 # NvidiaWeb
