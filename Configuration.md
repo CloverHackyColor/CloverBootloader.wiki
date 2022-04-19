@@ -4582,6 +4582,7 @@ Device (GIGE)
 - `Name` - The string that you want to assign to `AAPL,slot-name`.
 - `Type` - Set to 0 for PCI, 1 for PCIe 1x, 2 for PCIe 2x, etc.
 
+```
 ## SystemParameters: ⇩
 
 <key>SystemParameters</key>
