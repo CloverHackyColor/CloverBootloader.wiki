@@ -3,7 +3,7 @@
 
 </p>
 
-## Clover EFI
+## Clover EFI Bootloader
 
 ### Developers:
 - Slice, with help of Kabyl, usr-sse2, jadran, Blackosx, dmazar, STLVNUB, pcj, apianti, JrCs, pene, FrodoKenny, skoczy, ycr.ru, Oscar09, xsmile, SoThOr, rehabman, Download-Fritz, Zenit432, cecekpawon…
