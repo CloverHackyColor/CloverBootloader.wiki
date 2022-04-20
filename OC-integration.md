@@ -7,7 +7,7 @@ Included [OcQuirks](https://github.com/ReddestDream/OcQuirks) and [OpenRuntime](
 
 The drivers will be built at Clover compilation.
 
-Further they will be improved and included into package.
+Moreover, they are improved and included in the package.
 -----
 ## Quirks: ⇩
 
