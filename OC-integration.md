@@ -1,7 +1,7 @@
 -----
 # OC intergration
 
-Rev 5119 commit 620401d
+**Rev 5119 commit 620401d**
 
 Included [OcQuirks](https://github.com/ReddestDream/OcQuirks) and [OpenRuntime](https://github.com/acidanthera/OpenCorePkg/tree/master/Platform/OpenRuntime) into Clover repository.
 
