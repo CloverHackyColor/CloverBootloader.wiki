@@ -110,6 +110,25 @@ Booting macOS 11 and macOS 12 OpenRuntime.efi is need.
 
 ![Screen Shot 2022-04-20 at 4 39 08 PM](https://user-images.githubusercontent.com/6248794/164318871-6bc99f4d-5212-4430-98ba-3768a92cf7b8.png)
 
+**Rev 5142+**
+Using new OpenRuntime.efi.
+
+There is incompatibility with older version. Clover before 5142 requires OpenRuntime.efi version 1.1 while 5142+ requires version 1.2.
+
+What to do if you sometime want to reboot with older version?
+
+![Screenshot2022-02](https://user-images.githubusercontent.com/6248794/164320794-c278aaa1-a91c-47dc-90c4-9791b420c118.png)
+
+
+[Slice](https://www.insanelymac.com/forum/topic/304530-clover-change-explanations/page/8/#comment-2776376) made special folder drivers/5142 where I placed OpenRuntime-v12.efi. And common folder drivers/UEFI contains OpenRuntime-v11.efi.
+
+How it works?
+
+Old Clover see no the folder 5142 and uses common folder drivers/UEFI and read here openRuntime-v11.efi.
+
+New Clover see the folder drivers/5142 and read here new OpenRuntime-v12.efi which is in priority.
+
+That's all!
 
 ## OpenCorePkg: ⇩
 
