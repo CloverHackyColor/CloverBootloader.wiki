@@ -101,3 +101,7 @@ Further they will be improved and included into package.
             <false/>
         </dict>
 ```
+
+## OpenCorePkg: ⇩
+
+OpenCorePkg use by Clover ☞ [OpenCorePkg use by Clover](https://github.com/CloverHackyColor/OpenCorePkg)
