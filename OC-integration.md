@@ -102,6 +102,13 @@ Further they will be improved and included into package.
         </dict>
 ```
 
+## OpenRuntime: ⇩
+
+Booting macOS 11 and macOS 12 OpenRuntime.efi is need.
+
+![Screen Shot 2022-04-20 at 4 39 08 PM](https://user-images.githubusercontent.com/6248794/164318871-6bc99f4d-5212-4430-98ba-3768a92cf7b8.png)
+
+
 ## OpenCorePkg: ⇩
 
 OpenCorePkg repos use by Clover ☞ [OpenCorePkg use by Clover](https://github.com/CloverHackyColor/OpenCorePkg)
