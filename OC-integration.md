@@ -124,7 +124,7 @@ What to do if you sometime want to reboot with older version?
 
 How it works?
 
-Old Clover see no the folder 5142 and uses common folder drivers/UEFI and read here openRuntime-v11.efi.
+Old Clover not see the folder 5142 and uses common folder drivers/UEFI and read here openRuntime-v11.efi.
 
 New Clover see the folder drivers/5142 and read here new OpenRuntime-v12.efi which is in priority.
 
