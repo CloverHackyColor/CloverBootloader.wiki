@@ -122,7 +122,7 @@ What to do if you sometime want to reboot with older version?
 
 [Slice](https://www.insanelymac.com/forum/topic/304530-clover-change-explanations/page/8/#comment-2776376) made special folder drivers/5142 where I placed OpenRuntime-v12.efi. And common folder drivers/UEFI contains OpenRuntime-v11.efi.
 
-**How it works ⤵︎ **
+**How it works ⤵︎**
 
 Old Clover not see the folder 5142 and uses common folder drivers/UEFI and read here openRuntime-v11.efi.
 
