@@ -94,7 +94,7 @@ Clover will choose between 1 and 2 according to the mobility bit and according t
 
 ```
 <key>PatchAPIC</key>
-<string>No</string>
+<false/>
 ```
 
 Some systems can either be started using the kernel parameter `cpus=1`, or by using a patched kernel (Lapic NMI). It turns out that in these case the table MADT is incomplete and missing the NMI section. Enabling this parameter will cause Clover to automatically correct this table. If the table already is complete, then nothing will be changed.
