@@ -104,4 +104,4 @@ Further they will be improved and included into package.
 
 ## OpenCorePkg: ⇩
 
-OpenCorePkg use by Clover ☞ [OpenCorePkg use by Clover](https://github.com/CloverHackyColor/OpenCorePkg)
+OpenCorePkg repos use by Clover ☞ [OpenCorePkg use by Clover](https://github.com/CloverHackyColor/OpenCorePkg)
