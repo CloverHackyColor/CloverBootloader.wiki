@@ -774,10 +774,6 @@ At this section you can add "Boot Flags" and "Kernel Flags" to be used by the sy
 - `-v` - Verbose Boot.
 - `-s` - Boot OS X into Single User Mode.
 - `-x` - Boot OS X into SafeBoot (Safe Mode).
-- `MountEFI=yes/diskX` - Mount EFI partition at every boot or from disk X (X = disk number).
-- `LogLineCount=0` - Set maximum number of lines for log file, default 0 (no Limit).
-- `LogLocation=PATH` - Set the path for the log files to be saved.
-- `LogEveryBoot=Yes/No`	- Save log files at every boot.
 
 -----
 
@@ -827,7 +823,7 @@ Clover must have be able to find a default entry for it to automatically boot in
 
 ```
 <key>DefaultVolume</key>
-<string>MacHDD</string>
+<string>LastBootedVolume</string>
 ```
 
 DefaultVolume is used to specify which entry is the default boot entry in Clover GUI. See also [DefaultLoader]. 
@@ -846,21 +842,11 @@ OS X Startup Disk can be used to reboot into another volume, but for the followi
 
 ```
 <key>DefaultLoader</key>
-<string>BOOTX64.efi</string>
+<string>boot.efi</string>
 ```
 
 In addition to [DefaultVolume]above, the path of the loader can be specified as DefaultLoader. This provides more precise default entry selection for Volumes that have multiple Loaders. The value can be the complete path or a unique portion like like file name.
 
------
-
-# IgnoreNVRAMBoot
-
-```
-<key>IgnoreNVRAMBoot</key>
-<true/>
-```
-
-Ignores the setting of Startup Disk panel and allows booting into the same operating system at all times.
 
 -----
 
@@ -1031,9 +1017,7 @@ This group of parameters helps with CPU definitions in case the internal algorit
 <string>3200</string>
 ```
 
-CPU base frequency in MHz. Usually Clover will get it from DMI, however if it is not accurate, you can override it. **A wrong value can cause system instability - synchronisation issues, slowness etc. It is recommended not use this parameter at all.**
-
-Most probably this parameter will be excluded in coming revisions due to its dangerous and harmful nature.
+This number is used in the About This Mac window only and not influences on system functions.
 
 ----
 # BusSpeedkHz
@@ -1052,6 +1036,16 @@ Some vendors use a different meaning for BusSpeed and FSBSpeed and use values fo
 If ASUS uses a rail frequency of 1600 MHz and a multiplier of 8, the formula does not work - a CPU with 12,8 GHz does not exist; a division into 4 is required.
 
 Attention: UEFI booting will produce an inaccurate value. It is recommended manually specify the value, which is calculated more accurately during a boot with Clover EFI.
+
+----
+# UseARTFrequency
+
+```
+<key>UseARTFrequency</key>
+<true/>
+```
+
+In processors SkyLake and up there is new frequency parameter so called ARTFrequency and macOS will use it for calculating the bus speed. It may be 24MHz or sometimes other values. Clover will calculate it automatically and it will be more precise value then set by other methods.
 
 ----
 # QPI
@@ -1089,36 +1083,6 @@ This result of this value can only be found in Apple's specification and it is u
 
 This parameter value represents the C3 entry latency issued when entering C3 state. The critical value is `0x3E8`(1000). A lower value will allow SpeedStep, a higher one will not allow it. Real Macs always use `0x3E9`, meaning SpeedStep is not turned on. Decide for yourself what you need.
 Notebook users should use `0x00FA` to enable power management.
-
-----
-# C2
-
-```
-<key>C2</key>
-<true/>
-```
-
-Enable C2 state.
-
-----
-# C4
-
-```
-<key>C4</key>
-<true/>
-```
-
-Enable C4 state.
-
-----
-# C6
-
-```
-<key>C6</key>
-<true/>
-```
-
-Enable C6 state.
 
 
 ## Devices: ⇩
