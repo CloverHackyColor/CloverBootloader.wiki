@@ -12,6 +12,8 @@ Further they will be improved and included into package.
 ## Quirks: ⇩
 
 ```
+## Config.plist Quirks structure
+
 <key>Quirks</key>
         <dict>
             <key>AvoidRuntimeDefrag</key>
