@@ -12,7 +12,7 @@ Some themes are currently bundled with the installer package. You can install th
 
 Note: At some point in the future, themes will no longer be included in the installer and instead Clover will be shipped with a single embedded theme (which it already has).
 
-You can now get themes from the new [Clover Theme Repository](https://github.com/CloverHackyColor/CloverThemes) by either downloading them manually using the Terminal. or [DownGit](https://github.com/CloverHackyColor/CloverThemes#see-how-to-download-single-theme-%EF%B8%8E)
+You can now get themes from the new [Clover Theme Repository](https://github.com/CloverHackyColor/CloverThemes) by either downloading them manually using the Terminal. or [DownGit](https://minhaskamal.github.io/DownGit/#/home)
 
 
 
