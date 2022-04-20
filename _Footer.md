@@ -6,10 +6,10 @@
 ## Clover EFI Bootloader
 
 ### Developers:
-- Slice, with help of Kabyl, usr-sse2, jadran, Blackosx, dmazar, STLVNUB, pcj, apianti, JrCs, pene, FrodoKenny, skoczy, ycr.ru, Oscar09, xsmile, SoThOr, rehabman, Download-Fritz, Zenit432, cecekpawon…
+- Slice, with help of Kabyl, usr-sse2, jadran, Blackosx, dmazar, STLVNUB, pcj, apianti, JrCs, pene, FrodoKenny, skoczy, ycr.ru, Oscar09, xsmile, SoThOr, rehabman, Download-Fritz, nms42, Sherlocks,  Zenit432, cecekpawon, stinga11, TheRacerMaster, solstice, Micky1979, Needy, joevt, ErmaC, vit9696, ath, savvas, syscl, goodwin_c, clovy, jief_machak, chris1111
  
 ### Source code credits to:
-Intel, Apple, Oracle, Chameleon, rEFIt and Xom.
+Intel, Apple, Oracle, Chameleon, rEFIt, nanosvg.
 
 ### Clover is open source based on different projects: 
 - Clover, rEFIt, XNU, VirtualBox. The main is EDK2 latest revision. 
