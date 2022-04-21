@@ -140,7 +140,7 @@ OpenCorePkg repos used by Clover ☞ [OpenCorePkg is used by Clover](https://git
 
 OpenCorePkg is not same as original. Based on OpenCore 0.7.5 it is improved up to latest version.
 Clover uses some part of the package delegating kext injecting and patching abilities to OC libraries. Big respect to vit9696 for these libraries.
-Clover keeps own syntax for kernel and kext patching and converted them to OC syntax [Conversion rulez] (https://www.insanelymac.com/forum/topic/304530-clover-change-explanations/?do=findComment&comment=2740755) but the method for binary patching in the OC library is replaced by Clover's method because it has more possibilities.
+Clover keeps own syntax for kernel and kext patching and converted them to OC syntax [Conversion rulez](https://www.insanelymac.com/forum/topic/304530-clover-change-explanations/?do=findComment&comment=2740755) but the method for binary patching in the OC library is replaced by Clover's method because it has more possibilities.
 
 Some new quirks implemented in new OC versions have no analogs in the Clover's config.plist because they are very specific for rare hardware. If you really need them then search how to do the same by common kext patching. Usually the new quirk is just a shortcut to one kernel or kext patch.
 
