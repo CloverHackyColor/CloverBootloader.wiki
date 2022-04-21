@@ -197,6 +197,7 @@ Alternatively you can use the [mask calculator](http://www.projectosx.com/forum/
 ```
 
 This parameter represents a whole set of DSDT patches which can be activated individually. Following options are available:
+Attention! New Clover doesn't require bit mask for these settings. Instead of AddDTGP_0001 you may write just AddDTGP and so on.
 
 ```
 <key>AddDTGP_0001</key>
