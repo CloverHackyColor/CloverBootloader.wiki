@@ -18,28 +18,27 @@ Moreover, they are improved and included in the package.
 ```
 ## Config.plist Quirks structure
 
+Set default and most recommended values
 <key>Quirks</key>
         <dict>
             <key>AvoidRuntimeDefrag</key>
-            <true/>
+            <true/>                            -- recommended for all except native Apple
             <key>DevirtualiseMmio</key>
-            <false/>
+            <false/>                           -- may be useful for Z390
             <key>DisableSingleUser</key>
-            <false/>
+            <false/>                           -- prohibit using Single User Mode. If you are paranoiac.
             <key>DisableVariableWrite</key>
-            <false/>
+            <false/>                           -- prohibit write to NVRAM. If you are paranoiac.
             <key>DiscardHibernateMap</key>
-            <false/>
+            <false/>                           -- in some rare cases memory after hibernation can be wrong mapped. Usually no.
             <key>EnableSafeModeSlide</key>
-            <true/>
+            <true/>                            -- safe mode (-x) by default will be slide=0. You may set other value if enable.
             <key>EnableWriteUnprotector</key>
-            <true/>
+            <true/>                            -- clear memory protect bit. See note below.
             <key>ForceExitBootServices</key>
-            <false/>
-            <key>ForceOcWriteFlash</key>
-            <false/>
+            <false/>                           -- never used
             <key>MmioWhitelist</key>
-            <array>
+            <array>                            -- list of memory regions to protect. Only good hackers know why.
                 <dict>
                     <key>Address</key>
                     <integer>4275159040</integer>
@@ -58,55 +57,61 @@ Moreover, they are improved and included in the package.
                 </dict>
             </array>
             <key>ProtectMemoryRegions</key>
-            <false/>
+            <false/>                          -- set true if you use CSM, if your videocard if not UEFI
             <key>ProtectSecureBoot</key>
-            <false/>
+            <false/>                          -- rarely used with InsideH2O 
             <key>ProtectUefiServices</key>
-            <false/>
+            <false/>                          -- needed for VMWare if it will be used with hackintosh bootloader
             <key>ProvideCustomSlide</key>
-            <false/>
+            <false/>                          -- if you see OCABC: Only N/256 slide values are usable then set this to true
             <key>ProvideMaxSlide</key>
-            <integer>0</integer>
+            <integer>0</integer>              -- for the case above set a value between 1 and 254. Never used.
             <key>RebuildAppleMemoryMap</key>
-            <false/>
+            <false/>                          -- see note below
             <key>ResizeAppleGpuBars</key>
-            <integer>-1</integer>
+            <integer>-1</integer>             -- only for RX6800 if set in BIOS Resizable Pci Bar, which is incompatible with MacOS
             <key>SetupVirtualMap</key>
-            <true/>
+            <true/>                           -- always true
             <key>SignalAppleOS</key>
-            <false/>
+            <false/>                          -- always false. May be assumed for OpenCore that start windows.
             <key>SyncRuntimePermissions</key>
-            <true/>
+            <true/>                           -- always true
             <key>FuzzyMatch</key>
-            <true/>
+            <false/>                          -- for system Snow Leopard it may be true
             <key>KernelCache</key>
-            <string>Auto</string>
+            <string>Auto</string>             -- (Auto, Cacheless, Mkext, Prelinked) for system Lion (10.7). No more.
             <key>AppleXcpmExtraMsrs</key>
-            <false/>
+            <false/>                          -- support for XCPM for non-native CPU like Haswell-E 
             <key>AppleXcpmForceBoost</key>
-            <false/>
+            <false/>                          -- set maximum P-state for CPU, maximum frequency. Install water cooler for this case
             <key>DisableIoMapper</key>
-            <true/>
+            <false/>                          -- switch off VT-d. It will be better to drop or replace DMAR table 
             <key>DisableLinkeditJettison</key>
-            <true/>
+            <true/>                           -- fix Lilu bug
             <key>DummyPowerManagement</key>
-            <false/>
-            <key>ExtendBTFeatureFlags</key>
-            <false/>
+            <false/>                          -- block AppleIntelCpuPowerManagement. Should be resolved other way.
             <key>ExternalDiskIcons</key>
-            <false/>
+            <false/>                          -- usual patch from KextPatches section changing "External" -> "Internal"
             <key>IncreasePciBarSize</key>
-            <false/>
+            <false/>                          -- never use
             <key>PowerTimeoutKernelPanic</key>
-            <false/>
+            <false/>                          -- never use
             <key>ThirdPartyDrives</key>
-            <false/>
+            <false/>                          -- usual patch "Enable Trim on Non-Apple." changing "Apple" -> ""
             <key>XhciPortLimit</key>
-            <false/>
+            <false/>                          -- usual patch extended maximum XHCI ports. Don't do it!
             <key>ProvideCurrentCpuInfo</key>
-            <false/>
+            <false/>                          -- dangerous patch for the AlderLake CPU
         </dict>
 ```
+
+Note!
+If you system contains MATS table then you should set such quirks
+EnableWriteUnprotector - False
+RebuildAppleMemoryMap - True
+SyncRuntimePermissions - True
+Otherwise contrary.
+
 -----
 ## OpenRuntime: ⇩
 
