@@ -11,7 +11,6 @@ The drivers will be built at Clover compilation.
 
 OcQuirks driver and plist now excluded. Now Quirks included into config.plist as separate section
 
-Moreover, they are improved and included in the package.
 -----
 ## Quirks: ⇩
 
