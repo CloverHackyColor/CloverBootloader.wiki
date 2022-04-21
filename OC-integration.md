@@ -130,12 +130,18 @@ What to do if you sometime want to reboot with older version?
 
 Old Clover not see the folder 5142 and uses common folder drivers/UEFI and read here openRuntime-v11.efi.
 
-New Clover see the folder drivers/5142 and read here new OpenRuntime-v12.efi which is in priority.
+New Clover see the folder drivers/5142 and read here new OpenRuntime-v12.efi which is in priority in the version.
 
 That's all!
 
 ## OpenCorePkg: ⇩
 
-OpenCorePkg repos use by Clover ☞ [OpenCorePkg use by Clover](https://github.com/CloverHackyColor/OpenCorePkg)
+OpenCorePkg repos used by Clover ☞ [OpenCorePkg is used by Clover](https://github.com/CloverHackyColor/OpenCorePkg)
+
+OpenCorePkg is not same as original. Based on OpenCore 0.7.5 it is improved up to latest version.
+Clover uses some part of the package delegating kext injecting and patching abilities to OC libraries. Big respect to vit9696 for these libraries.
+Clover keeps own syntax for kernel and kext patching and converted them to OC syntax [Conversion rulez] (https://www.insanelymac.com/forum/topic/304530-clover-change-explanations/?do=findComment&comment=2740755) but the method for binary patching in the OC library is replaced by Clover's method because it has more possibilities.
+
+Some new quirks implemented in new OC versions have no analogs in the Clover's config.plist because they are very specific for rare hardware. If you really need them then search how to do the same by common kext patching. Usually the new quirk is just a shortcut to one kernel or kext patch.
 
 -----
