@@ -1,5 +1,7 @@
 It is more correct to say *power management* and *CPU frequency control* or simply EIST - Enhanced Intel SpeedStep Technology.
 
+The topic is for very old computers like Core2Duo.
+
 This topic is more about setting up a hackintosh than about the boot loader, but as Clover performs several steps, they are described separately. Clover does not fully automate this process, you still need to adjust some things manually.
 
 Why is this needed at all? The purpose of it is to allow the CPU to work with its lowest frequency and voltage when it is idling (to reduce power and heat) and to increase both under load again.
