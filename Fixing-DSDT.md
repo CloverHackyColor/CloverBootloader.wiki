@@ -7,6 +7,7 @@ Why does it need to be fixed at all? DSDT patching was created with the intentio
 **Nr. 1** : This is a necessity. Does Mac OS X really need HPET? Not really, but BIOS vendors tend to be slow and they just started writing the correct parameters. Usually a DSDT will still need to be corrected.
 
 **Nr. 2** : A DSDT contains certain dependencies on the operating system like `Windows 98`, `Windows 2001`, `Windows 2006` or `Linux`. Mac OS X uses identifier `Darwin`, which usually is missing. Even if it is not, it was created for FreeBSD. Mac OS X makes great use of the ACPI system and uses a DSDT to its maximum, as does Windows 2001; but not Linux, Windows 98 and not Windows 2006. It is always correct to mask the system as Windows 2001. Even if you find *Darwin* in your DSDT, mask it as Windows2001.
+New computers have ACPI more like Windows 2009. For this case Clover has a fix FixDarwin7
 **Many BIOS variants can use the variable OSYS = 0x07D2, but not 0x07D6, 0x07D9 or 0x2410 as written into a real Mac's DSDT.**
 
 **Nr. 3** : The vendor of a motherboard's and thus the creator of a DSDT, cannot predict the devices you will be using (CPU, video card, etc.). They should be written into the DSDT however! Vice versa, devices like the internal speaker, floppy drive or parallel port should be excluded. Their drivers do not exist and are not even needed. Additionally it is often necessary to add or remove framebuffers/ports to devices like video cards or SATA controllers.
