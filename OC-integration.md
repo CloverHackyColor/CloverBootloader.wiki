@@ -7,7 +7,7 @@ Included [OcQuirks](https://github.com/ReddestDream/OcQuirks) and [OpenRuntime](
 
 The drivers will be built at Clover compilation.
 
-** commit 60901993b **
+**commit 60901993b**
 
 OcQuirks driver and plist now excluded. Now Quirks included into config.plist as separate section
 
