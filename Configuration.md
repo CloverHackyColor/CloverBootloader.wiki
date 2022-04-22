@@ -4209,6 +4209,7 @@ Relevant user options for SIP:
 -----
 ## SMBIOS: ⇩
 
+```
 <key>SMBIOS</key>
 <dict>
 ...
@@ -4217,10 +4218,8 @@ Relevant user options for SIP:
 
 This group of parameters is used to mask your PC as a Mac. Clover will do this task automatically based on the given processor, video card and signs of mobility. However, you may choose differently. Get the MacTracker application, choose a model you like and find matching values. Chameleon Wizard may help you with this task. There is not much to comment here, these values are not for beginners. If you know them - change them; otherwise leave it. Calculating them is mostly not possible.
 
-
 -----
 # ProductName
-
 
 ```
 <key>ProductName</key>
