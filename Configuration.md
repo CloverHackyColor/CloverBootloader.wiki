@@ -4193,9 +4193,10 @@ Controls System Integrity Protection (SIP), see [Wikipedia](https://en.wikipedia
 
 Relevant user options for SIP:
 
-- csr-active-config 0x0 = SIP Enabled (Default)
-- csr-active-config 0x3 = SIP Partially Disabled (Loads unsigned kexts)
-- csr-active-config 0x67 = SIP Disabled completely
+- csr-active-config 0x0 = SIP Enabled (Default). Some drivers will not work.
+- csr-active-config 0x3 = SIP Partially Disabled (Loads unsigned kexts but not unapproved)
+- csr-active-config 0xFEF = SIP Disabled completely (SIC! bit 0x10 shouldn't be set!)
+- csr-active-config 0xA87 = SIP Disabled enough for hackintosh
 
 -----
 # BooterConfig
@@ -4206,41 +4207,6 @@ Relevant user options for SIP:
 <string>0x28</string>
 
 -----
-# MountEFI
-
-**Deprecated ! Not used since r2889.**
-
-```
-<key>MountEFI</key>
-<false/>
-```
-
-This parameter is connected to the startup script and passes the option to automatically mount the ESP (EFI System Partition) on each boot. For most people this will be useless. Thus it is recommended to disable it and - when needed - to enable the according option in CloverGUI.
-
-Alternatively you can specify the disk ID, for example `disk1` to mount a specific ESP on multi-disk systems.
-
------
-# LogEveryBoot
-
-**Deprecated ! Not used since r2889.**
-
-```
-<key>LogEveryBoot</key>
-<string>Yes</string>
-```
-
-The boot log is usually needed for debugging purposes only. It is recommended to turn this option off. Additionally you can specify the maximal amount of stored logs, for example `10`.
-
------
-# LogLineCount
-
-**Deprecated ! Not used since r2889.**
-
-```
-<key>LogLineCount</key>
-<string>3000</string>
-```
-
 ## SMBIOS: ⇩
 
 <key>SMBIOS</key>
@@ -4271,15 +4237,27 @@ Clover has built-in definitions for following models:
 - `MacBook2,1`
 - `MacBook4,1`
 - `MacBook5,2`
+- `MacBook8,1`
+- `MacBook9,1`
+- `MacBook10,1`
 - `MacBookPro5,1`
+- `MacBookPro6,2`
 - `MacBookPro8,1`
 - `MacBookPro8,3`
 - `MacBookPro9,2`
+- `MacBookPro11,4`
+- `MacBookPro12,1`
+- `MacBookPro13,1`
+- `MacBookPro13,3`
+- `MacBookPro14,1`
+- `MacBookPro16,1`
 - `MacBookAir3,1`
 - `MacBookAir5,2`
+- `MacBookAir6,2`
 - `Macmini2,1`
 - `Macmini5,1`
 - `Macmini6,2`
+- `Macmini7,1`
 - `iMac8,1`
 - `iMac10,1`
 - `iMac11,1`
@@ -4289,9 +4267,17 @@ Clover has built-in definitions for following models:
 - `iMac12,2`
 - `iMac13,1`
 - `iMac13,2`
+- `iMac14,2`
+- `iMac15,1`
+- `iMac17,1`
+- `iMac18,2`
+- `iMac18,3`
+- `iMac19,1`
 - `MacPro3,1`
 - `MacPro4,1`
 - `MacPro5,1`
+- `MacPro6,1`
+- `MacPro7,1`
 
 All other models require setting all fields manually.
 
@@ -4337,6 +4323,22 @@ These digits exceed the standard SMBIOS and are part of Apple's specification. D
 ```
 
 Therefore, we too need an odd number here.
+
+-----
+# ExtendedFirmwareFeatures
+
+```
+        <key>ExtendedFirmwareFeatures</key>
+	<string>0x8FE001403</string>
+	<key>ExtendedFirmwareFeaturesMask</key>
+	<string>0xFFFFFFFFFF</string>
+```
+
+*SMBIOS.table128-> ExtendedFirmwareFeatures*
+
+macOS Monterey asked for bit 35 which is not fitted in 32bits of FirmwareFeatures. So new field in SMBIOS and in NVRAM was implemented ExtendedFirmwareFeatures and corresponding ExtendedFirmwareFeaturesMask. And then old FirmwareFeatures will not be used in the case new field is present.
+Clover automatically assign some value for you hardware but you also may use this sample.
+
 
 -----
 # SerialNumber
@@ -4446,6 +4448,27 @@ This field is never used with real Macs. We can use it for our own purpose, for 
 ```
 
 Used to give priority to memory descriptor values found in SMBIOS or SPD. Change if your memory is described incorrectly in Mac. Default is `<true/>`.
+
+-----
+# NoRomInfo
+
+```
+<key>NoRomInfo</key>
+<false/>
+
+```
+
+*SMBIOS.table11->Apple ROM Info*
+
+Clover generated some info the System Profiler like some real Macs:
+ 
+````
+ Apple ROM Info:	Apple ROM Version.
+Board-ID : Mac-7BA5B2D9E42DDD94
+⌘  Powered by Clover revision: 5145 (master, commit a8d020845)
+````
+
+But if you don't want to see this you may use this key with value <true/>
 
 -----
 # Memory
@@ -4573,7 +4596,7 @@ Unique identification number of your computer. If not set, an automatically gene
 <false/>
 ```
 
-The number described above can be injected differently and transformed by the OS into another ID. The aim is to provide an option for Chameleon users to replicate their UUID. Set to `<true/>` and change `CustomUUID` to match the UUID used with Chameleon found in registry at `IODeviceTree:/efi/platform`>`system-id`. Profiler will show a different UUID that will match the one generated with Chameleon.
+The number described above can be injected differently and transformed by the OS into another ID. The aim is to provide an option for Chameleon users to replicate their UUID. Set to `<true/>` and change `CustomUUID` to match the UUID used with Chameleon found in registry at `IODeviceTree:/efi/platform`>`system-id`. Profiler will show a different UUID that will match the one generated with Chameleon. Not Chameleon users should simply set <false/>.
 
 -----
 # BacklightLevel
@@ -4593,6 +4616,7 @@ Monitor brightness level. However, only few systems will be affected by this par
 <string>Detect/Yes/No</string> or <true/> or <false/>
 ```
 
+Recommended value <true/>
 This key defines the global policy regarding kext injection.
 
 - `Yes` or `<true/>` - Always inject kexts from */EFI/CLOVER/kexts/*
@@ -4610,6 +4634,7 @@ In case [Custom Entries](https://github.com/CloverHackyColor/CloverBootloader/wi
 ```
 
 If enabled, the cache will be skipped on each boot. And just like `InjectKexts`, this key defines the global rule, so the value defined on [Custom Entries](https://github.com/CloverHackyColor/CloverBootloader/wiki/Configuration#custom--entries) will override this one.
+It works on systems up to 10.7.5. Recent macOS don't allow skip caches.
 
 -----
 # NvidiaWeb
@@ -4619,4 +4644,4 @@ If enabled, the cache will be skipped on each boot. And just like `InjectKexts`,
 <true/>
 ```
 
-If key value is `true`, it will allow access to load and use Nvidia WebDriver kexts under the new MacOS systems (10.12.x).
+If key value is `true`, it will allow access to load and use Nvidia WebDriver kexts under the new MacOS systems (10.12-13).
