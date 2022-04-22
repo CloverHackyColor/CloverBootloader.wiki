@@ -4562,13 +4562,9 @@ Device (GIGE)
 - `ID` - Must be the same number defined into your DSDT in `_SUN`.
 - `Name` - The string that you want to assign to `AAPL,slot-name`.
 - `Type` - Set to 0 for PCI, 1 for PCIe 1x, 2 for PCIe 2x, etc.
-```
 
 -----
 ## SystemParameters: ⇩
-
------
-# SystemParameters
 
 ```
 <key>SystemParameters</key>
