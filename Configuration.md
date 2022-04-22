@@ -4613,7 +4613,7 @@ Monitor brightness level. However, only few systems will be affected by this par
 <string>Detect/Yes/No</string> or <true/> or <false/>
 ```
 
-Recommended value <true/>
+Recommended value `true`
 This key defines the global policy regarding kext injection.
 
 - `Yes` or `<true/>` - Always inject kexts from */EFI/CLOVER/kexts/*
