@@ -4564,10 +4564,11 @@ Device (GIGE)
 - `Type` - Set to 0 for PCI, 1 for PCIe 1x, 2 for PCIe 2x, etc.
 ```
 
+-----
 ## SystemParameters: ⇩
 
-
-SystemParameters
+-----
+# SystemParameters
 
 ```
 <key>SystemParameters</key>
@@ -4576,6 +4577,7 @@ SystemParameters
 </dict>
 ```
 
+-----
 # CustomUUID
 
 ```
