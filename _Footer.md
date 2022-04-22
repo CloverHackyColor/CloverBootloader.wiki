@@ -16,8 +16,9 @@ Intel, Apple, Oracle, Chameleon, rEFIt and Xom, nanosvg.
 Chameleon team, crazybirdy, JrCs, chris1111.
 
 ### Clover is open source based on different projects: 
-- Clover, rEFIt, XNU, VirtualBox. The main is EDK2 latest revision. 
-https://github.com/CloverHackyColor/CloverBootloader
-- Recent developments and changes in details at https://www.insanelymac.com/forum/topic/304530-clover-change-explanations/
+- Clover, rEFIt, XNU, VirtualBox. [The main is EDK2 latest revision](https://github.com/CloverHackyColor/CloverBootloader)
+- Recent developments and changes in details at [Clover Change Explanations](https://www.insanelymac.com/forum/topic/304530-clover-change-explanations/)
+
+- Support forum discussion [AppleLife](https://applelife.ru/threads/clover.42089/) (Russian) [Insanelymac](https://www.insanelymac.com/forum/topic/284656-clover-general-discussion/) (English) [macos86.it](https://www.macos86.it/forum/46-clover/) (Italian) 
 
 [Back on top ↑](https://github.com/CloverHackyColor/CloverBootloader/wiki)
