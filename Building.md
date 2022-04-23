@@ -1,4 +1,4 @@
-### macOS
+### macOS ⇩
 ```
 cd ~
 mkdir src
@@ -7,7 +7,7 @@ git clone --recurse-submodule https://github.com/CloverHackyColor/CloverBootload
 cd CloverBootloader
 ./buildme
 ```
-### Ubuntu 19.10
+### Ubuntu 19.10 ⇩
 ```
 sudo apt install build-essential nasm uuid-dev genisoimage
 cd ~/Desktop/
