@@ -462,6 +462,8 @@ For example, if you choose theme=metal then you will use theme from folder "meta
 # Vector Themes
 **Rev 4844**
 
+## Vector Themes ⇩
+
 Here I want to introduce support for [Scalable Vector Graphics](https://en.wikipedia.org/wiki/Scalable_Vector_Graphics) for Clover GUI will not depend on screen resolution.
 
 
@@ -532,3 +534,4 @@ Three big news with SVG support:
 2. Vector theme can have animated main screen, Day/Night
 <img width="400" alt="1" src="https://user-images.githubusercontent.com/6248794/163851959-35c85d14-9eeb-497f-815f-8fe61d4a7014.gif">
 
+-----
