@@ -460,10 +460,10 @@ For example, if you choose theme=metal then you will use theme from folder "meta
 
 -----
 # Vector Themes
-**Rev 4560**
+**Rev 4844**
 
-Here I want to introduce support for Scalable Vector Graphics for Clover GUI will not depend on screen resolution.
-https://en.wikipedia.org/wiki/Scalable_Vector_Graphics
+Here I want to introduce support for [Scalable Vector Graphics](https://en.wikipedia.org/wiki/Scalable_Vector_Graphics) for Clover GUI will not depend on screen resolution.
+
 
 [Clover Vector Themes](https://www.insanelymac.com/forum/topic/334659-vector-themes/)
 
