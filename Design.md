@@ -464,6 +464,9 @@ For example, if you choose theme=metal then you will use theme from folder "meta
 
 Here I want to introduce support for Scalable Vector Graphics for Clover GUI will not depend on screen resolution.
 https://en.wikipedia.org/wiki/Scalable_Vector_Graphics
+
+[Clover Vector Themes](https://www.insanelymac.com/forum/topic/334659-vector-themes/)
+
 We will can draw all interface elements in SVG and scale theme to screen resolution.
 To do that I found very tiny and simple project nanosvg which is written in C and open source.
 Nonetheless including it into Clover has obvious problems:
