@@ -5,47 +5,19 @@ Clover will perform an automatic configuration based on the computer's hardware.
 
 The configuration file (config.plist) must be put in the EFI/CLOVER folder.
 
------
-
 <h4>Some general rules:</h4>
-**If you do not know what value a parameter needs, exclude it from the config file completely!
-Do not leave a parameter without a value.
-Last but not least, do not set a value you do not understand!**
+** Here you will find the config-sample.plist used by the Clover package, you can use this file and modify it and adapt it to your hardware configuration
 
 -----
 
-<h4>The following way of creating a configuration file is offered:</h4>
-1. Install the minimal version, which only uses safe parameters
-2. Load Clover's GUI and enter the Options menu (by pressing O)
-3. Browse all options and try to understand what is set and why
-4. Fix what you understand and leave the rest like it is
-5. Load the OS. If it doesn't load, repeat from step 2 until it starts
 
-In the OS start the Terminal and enter:
-
-```
-/usr/local/bin/clover-genconfig >config.plist
-```
+config-sample.plist > [config-sample.plist](https://github.com/CloverHackyColor/CloverBootloader/blob/master/CloverPackage/CloverV2/EFI/CLOVER/config-sample.plist)
 
 This way you get a nearly complete configuration file with the parameters used to successfully load the OS. Some more manual work is needed to finish it.
 
 -----
 
-<h4>A new way is as follows:</h4>
 
-**Rev 4504**
-
-Now clover-genconfig is able to produce all your injection keys used at last successful boot including automatic properties when inject=YES. But not including _DSM methods.
-
-1. Boot as usual. New or old Clover revision.
-2. Use new clover-genconfig to produce your current config.plist.
-3. Update Clover to revision > 4500
-4. Update you config.plist to switch off all injection including Graphics, Audio, LAN, USB
-5. Disable all AddProperties and Arbitrary.
-6. Insert new produced Device->Properties dictionary which will include all your old properties.
-
-
-------
 # Config.plist structure
 
 ## ACPI: ⇩
