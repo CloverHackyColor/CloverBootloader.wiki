@@ -8,10 +8,10 @@ The configuration file (config.plist) must be put in the EFI/CLOVER folder.
 <h4>Some general rules:</h4>
 ** Here you will find the config-sample.plist used by the Clover package, you can use this file and modify it and adapt it to your hardware configuration
 
+
+[config-sample.plist](https://github.com/CloverHackyColor/CloverBootloader/blob/master/CloverPackage/CloverV2/EFI/CLOVER/config-sample.plist)
 -----
 
-
-config-sample.plist > [config-sample.plist](https://github.com/CloverHackyColor/CloverBootloader/blob/master/CloverPackage/CloverV2/EFI/CLOVER/config-sample.plist)
 
 This way you get a nearly complete configuration file with the parameters used to successfully load the OS. Some more manual work is needed to finish it.
 
