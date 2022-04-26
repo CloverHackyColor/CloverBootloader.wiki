@@ -3,9 +3,9 @@
 
 Clover will perform an automatic configuration based on the computer's hardware. Nevertheless, an automatic unit is never perfect and this is why the user can permanently change several parameters in the configuration file config.plist or on the fly in the GUI. The configuration file is written in XML but it can be handy to view it as a text file. It can be edited by simple text editors or by plist editors like PlistEdit. Clover is shipped with a version with all possible configuration options.
 
-The configuration file (config.plist) must be put in the EFI/CLOVER folder.
+#### The configuration file (config.plist) must be put in the EFI/CLOVER folder.
 
-#### Here you will find the config-sample.plist used by the Clover package, you can adapt it to your hardware configuration. 
+**** Here you will find the config-sample.plist used by the Clover package, you can adapt it to your hardware configuration. 
 - View ➢ [config-sample.plist](https://github.com/CloverHackyColor/CloverBootloader/blob/master/CloverPackage/CloverV2/EFI/CLOVER/config-sample.plist) Download ➢ [config-sample.plist](https://raw.githubusercontent.com/CloverHackyColor/CloverBootloader/master/CloverPackage/CloverV2/EFI/CLOVER/config-sample.plist)
 -----
 
