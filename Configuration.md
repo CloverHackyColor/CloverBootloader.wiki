@@ -5,7 +5,7 @@ Clover will perform an automatic configuration based on the computer's hardware.
 
 The configuration file (config.plist) must be put in the EFI/CLOVER folder.
 
-#### Here you will find the config-sample.plist used by the Clover package, you can use this file and modify it and adapt it to your hardware configuration. 
+#### Here you will find the config-sample.plist used by the Clover package, you can adapt it to your hardware configuration. 
 - View ➢ [config-sample.plist](https://github.com/CloverHackyColor/CloverBootloader/blob/master/CloverPackage/CloverV2/EFI/CLOVER/config-sample.plist) Download ➢ [config-sample.plist](https://raw.githubusercontent.com/CloverHackyColor/CloverBootloader/master/CloverPackage/CloverV2/EFI/CLOVER/config-sample.plist)
 -----
 
