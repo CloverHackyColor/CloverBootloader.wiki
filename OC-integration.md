@@ -31,7 +31,7 @@ Set default and most recommended values
             <key>DiscardHibernateMap</key>
             <false/>                           -- in some rare cases memory after hibernation can be wrong mapped. Usually no.
             <key>EnableSafeModeSlide</key>
-            <true/>                            -- safe mode (-x) by default will be slide=0. You may set other value if enable.
+            <true/>                            -- safe mode (-x) by default will use slide=0. You may set other value if enable.
             <key>EnableWriteUnprotector</key>
             <true/>                            -- clear memory protect bit. See note below.
             <key>ForceExitBootServices</key>
@@ -68,7 +68,8 @@ Set default and most recommended values
             <key>RebuildAppleMemoryMap</key>
             <false/>                          -- see note below
             <key>ResizeAppleGpuBars</key>
-            <integer>-1</integer>             -- only for RX6800 if set in BIOS Resizable Pci Bar, which is incompatible with MacOS
+            <integer>-1</integer>             -- only for RX6800 if set in BIOS Resizable Pci Bar,
+                                                 which is incompatible with MacOS
             <key>SetupVirtualMap</key>
             <true/>                           -- always true
             <key>SignalAppleOS</key>
@@ -82,25 +83,32 @@ Set default and most recommended values
             <key>AppleXcpmExtraMsrs</key>
             <false/>                          -- support for XCPM for non-native CPU like Haswell-E 
             <key>AppleXcpmForceBoost</key>
-            <false/>                          -- set maximum P-state for CPU, maximum frequency. Install water cooler for this case
+            <false/>                          -- set maximum P-state for CPU, maximum frequency.
+                                                 Install water cooler for this case
             <key>DisableIoMapper</key>
             <false/>                          -- switch off VT-d. It will be better to drop or replace DMAR table 
+                                                 Dont set this if you want Monterey
             <key>DisableLinkeditJettison</key>
             <true/>                           -- fix Lilu bug
             <key>DummyPowerManagement</key>
-            <false/>                          -- block AppleIntelCpuPowerManagement. Should be resolved other way.
+            <false/>                          -- block AppleIntelCpuPowerManagement because you have locked 0xE2 
+                                                 Should be resolved other way.
             <key>ExternalDiskIcons</key>
-            <false/>                          -- usual patch from KextPatches section changing "External" -> "Internal"
+            <false/>                          -- usual patch from KextPatches section 
+                                                 changing "External" -> "Internal"
             <key>IncreasePciBarSize</key>
             <false/>                          -- never use
             <key>PowerTimeoutKernelPanic</key>
             <false/>                          -- never use
             <key>ThirdPartyDrives</key>
-            <false/>                          -- usual patch "Enable Trim on Non-Apple." changing "Apple" -> ""
+            <false/>                          -- usual patch "Enable Trim on Non-Apple."
+                                                 changing "Apple" -> ""
             <key>XhciPortLimit</key>
-            <false/>                          -- usual patch extended maximum XHCI ports. Don't do it!
+            <false/>                          -- usual patch extended maximum XHCI ports because Apple has limit to 15 
+                                                 Don't do it! The extended limit will break the system.
+                                                 Create LegacyUSB.kext to use 15 ports without needless ports.
             <key>ProvideCurrentCpuInfo</key>
-            <false/>                          -- dangerous patch for the AlderLake CPU
+            <false/>                          -- dangerous patch for the AlderLake CPU. Use if needed with precautions.
         </dict>
 ```
 
@@ -128,7 +136,7 @@ What to do if you sometime want to reboot with older version?
 ![Screenshot2022-02](https://user-images.githubusercontent.com/6248794/164320794-c278aaa1-a91c-47dc-90c4-9791b420c118.png)
 
 
-[Slice](https://www.insanelymac.com/forum/topic/304530-clover-change-explanations/page/8/#comment-2776376) made special folder drivers/5142 where I placed OpenRuntime-v12.efi. And common folder drivers/UEFI contains OpenRuntime-v11.efi.
+[Slice](https://www.insanelymac.com/forum/topic/304530-clover-change-explanations/page/8/#comment-2776376) made special folder drivers/5142 where OpenRuntime-v12.efi is placed. And common folder drivers/UEFI contains OpenRuntime-v11.efi.
 
 **How it works ⤵︎**
 
