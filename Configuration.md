@@ -4613,3 +4613,11 @@ It works on systems up to 10.7.5. Recent macOS don't allow skip caches.
 ```
 
 If key value is `true`, it will allow access to load and use Nvidia WebDriver kexts under the new MacOS systems (10.12-13).
+
+-----
+
+# Quirks
+
+**Rev 5119+**
+
+Included ➢ [OcQuirks](https://github.com/CloverHackyColor/CloverBootloader/wiki/OC-integration#quirks-)
