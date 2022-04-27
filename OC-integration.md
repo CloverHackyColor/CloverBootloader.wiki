@@ -125,9 +125,13 @@ Set default and most recommended values
 
 Note!
 If you system contains MATS table then you should set such quirks
+
+```
 EnableWriteUnprotector - False
 RebuildAppleMemoryMap - True
 SyncRuntimePermissions - True
+```
+
 Otherwise contrary.
 
 -----
