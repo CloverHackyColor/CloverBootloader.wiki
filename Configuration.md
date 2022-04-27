@@ -169,118 +169,112 @@ This parameter represents a whole set of DSDT patches which can be activated ind
 Attention! New Clover doesn't require bit mask for these settings. Instead of AddDTGP_0001 you may write just AddDTGP and so on.
 
 ```
-<key>AddDTGP_0001</key>
+<key>AddDTGP</key>
 <true/>
-<key>FixDarwin_0002</key>
+<key>FixDarwin</key>
 <true/>
-<key>FixShutdown_0004</key>
+<key>FixShutdown</key>
 <true/>
-<key>AddMCHC_0008</key>
+<key>AddMCHC</key>
 <true/>
-<key>FixHPET_0010</key>
+<key>FixHPET</key>
 <true/>
-<key>FakeLPC_0020</key>
+<key>FakeLPC</key>
 <true/>
-<key>FixIPIC_0040</key>
+<key>FixIPIC</key>
 <true/>
-<key>FixSBUS_0080</key>
+<key>FixSBUS</key>
 <true/>
-<key>FixDisplay_0100</key>
+<key>FixDisplay</key>
 <true/>
-<key>FixIDE_0200</key>
+<key>FixIDE</key>
 <true/>
-<key>FixSATA_0400</key>
+<key>FixSATA</key>
 <true/>
-<key>FixFirewire_0800</key>
+<key>FixFirewire</key>
 <true/>
-<key>FixUSB_1000</key>
+<key>FixUSB</key>
 <true/>
-<key>FixLAN_2000</key>
+<key>FixLAN</key>
 <true/>
-<key>FixAirport_4000</key>
+<key>FixAirport</key>
 <true/>
-<key>FixHDA_8000</key>
+<key>FixHDA</key>
 <true/>
 ```
 
-- `AddDTGP_0001`
+- `AddDTGP`
   Inserts *Method (DTGP)* into DSDT. It is required for _DSM methods, so if you use some other DSDT fix to inject device properties then you must enable this. No sense to use this method without other fixes.
-- `FixDarwin_0002`
+- `FixDarwin`
   Provide a set of corrections to DSDT to make your system "Darwin" to be identified as "Windows 2001", like most ACPI systems. More ACPI devices will work in this mode. Old way this bit also provide fixes FIX_WAK_200000, DeleteUnused_400000, FIX_ACST_4000000, FIX_S3D_2000000, AddPNLF_1000000, FIX_ADP1_800000.
-- `FixShutdown_0004`
+- `FixShutdown`
   Adds *If(arg=5){}* to method _PTS. This trick may repair shutdown problems for some systems (ASUS).
-- `AddMCHC_0008`
+- `AddMCHC`
   Adds device *MCHC* to DSDT. For my board H61M this is obligatory, else KP. Old way also included AddIMEI_80000.
-- `FixHPET_0010`
+- `FixHPET`
   Adds *IRQ(0, 8, 11)* to device *HPET*. Obligatory for OSX <= 10.8, Mavericks can work without it. Old way also included FIX_RTC_20000, FIX_TMR_40000.
-- `FakeLPC_0020`
+- `FakeLPC`
   Changes the device-id for the *LPC* chipset device. Needed in very rare cases for non-standard (for Apple) chipsets, like ICH9.
-- `FixIPIC_0040`
+- `FixIPIC`
   Deletes *IRQ(2)* from device *IPIC*. Helps with a non working Power button.
-- `FixSBUS_0080`
+- `FixSBUS`
   Adds *SMBUS* device into DSDT, with some sub-device. I don't know the reason for the patch but it's advised in many forums. Never seen any problem with this bit.
-- `FixDisplay_0100`
+- `FixDisplay`
   This is a very functional patch for video devices. Recommended even if you don't want to inject properties to the device. When this bit is set other settings like *FakeID* will be applied as well. Old way: this patch will affect all video cards, included embedded Intel GFX.
   New way: Intel will be patched separately.
-- `FixIDE_0200`
+- `FixIDE`
   Adds initialization for IDE controllers (not SATA) to prevent panic with it. [More information](http://www.projectosx.com/forum/index.php?showtopic=682).
-- `FixSATA_0400`
+- `FixSATA`
   Injects the *DeviceID* from ICH6 to prevent the orange icons problem. Nowadays this patch looks to be obsolete. It is better to do the kext binary patch instead.
-- `FixFirewire_0800`
+- `FixFirewire`
   Adds *device Firewire* into DSDT if absent and if the device really present. Safe.
-- `FixUSB_1000`
+- `FixUSB`
   Injects USB devices and their properties for USB-1, USB-2 and USB-3. No reason not to use this bit.
-- `FixLAN_2000`
+- `FixLAN`
   Injects device and properties for the LAN controller. Also made FakeID for some known substitutions.
-- `FixAirport_4000`
+- `FixAirport`
   Injects device and properties for the WiFi controller. Also made FakeID for some known substitutions.
-- `FixHDA_8000`
+- `FixHDA`
   Renames *AZAL* to *HDEF* or *HDAU*. Adds the HMDI device if absent. Else AppleHDA will not work. Adds the properties "layout-id", "MaximumBootBeepVolume" and "PinConfigurations".
 
  **Since rev2392 the DSDT fix mask has been extended to 32 bit. So now the full mask is 0xFFFFFFFF.**
 
-For backward compatibility Clover will check for the bit `NewWay_80000000 `. If this bit is not set then the old mask will work as before.
-
-**Settings for "NewWay" Patches:**
-
 ```
-<key>NewWay_80000000</key>
+<key>NewWay</key>
 <true/>
-<key>FIX_DARWIN_10000</key>
+<key>FixDarwin7/key>
 <true/>
-<key>FIX_RTC_20000</key>
+<key>FixRTC</key>
 <true/>
-<key>FIX_TMR_40000</key>
+<key>FixTMR</key>
 <true/>
-<key>AddIMEI_80000</key>
+<key>AddIMEI</key>
 <true/>
-<key>FIX_INTELGFX_100000</key>
+<key>FixINTELGFX</key>
 <true/>
-<key>FIX_WAK_200000</key>
+<key>FixWAK</key>
 <true/>
-<key>DeleteUnused_400000</key>
+<key>DeleteUnused</key>
 <true/>
-<key>FIX_ADP1_800000</key>
+<key>FIX_ADP1</key>
 <true/>
-<key>AddPNLF_1000000</key>
+<key>AddPNLF</key>
 <true/>
-<key>FIX_S3D_2000000</key>
+<key>FIX_S3D</key>
 <true/>
-<key>FIX_ACST_4000000</key>
+<key>FIX_ACST</key>
 <true/>
-<key>AddHDMI_8000000</key>
+<key>AddHDMI</key>
 <true/>
-<key>FixRegions_10000000</key>
+<key>FixRegions</key>
 <true/>
-<key>AddPNLF_1000000</key>
+<key>AddPNLF</key>
 <true/>
-<key>FixDarwin7_10000</key>
+<key>FixDarwin7</key>
 <true/>
 ```
 
-- `NewWay_80000000`
-  If you set this bit then your old bit will work restrictedly for one purpose each.
-  **Without this bit the rest of these bits will be useless**
+
 - `FIX_DARWIN_10000`
   Only patches the "Darwin OS" identification.
 - `FIX_RTC_20000`
@@ -374,6 +368,8 @@ Config.plist sample:
     <data>UlAwOS5QWFNY</data>
     <key>Replace</key>
     <data>UlAwOS5TU0Qw</data>
+    <key>Skip</key>
+    <integer>0</integer>
 </dict>
 ```
 
@@ -430,62 +426,6 @@ Scope(\_SB)
 ```
 
 -----
-## DSDT / DropOEM_DSM
-
-```
-<key>DropOEM_DSM</key>
-<true/>
-```
-
-Some OEM DSDT already contains Method(_DSM...) for some devices. It has another structure, another logic, and another results then we need. But we can't modify this method, and we can't create own method with the same name, so `DropOEM_DSM` was created to drop these OEM _DSM.
-
-Default value is false if using a custom DSDT and true if using BIOS.aml.
-
-Alternatively if you only need to drop the _DSM for certain devices, you can select any of these individually:
-
-```
-<key>DropOEM_DSM</key>
-<dict>
-	<key>ATI</key>
-	<true/>
-	<key>Firewire</key>
-	<true/>
-	<key>HDA</key>
-	<true/>
-	<key>HDMI</key>
-	<true/>
-	<key>IDE</key>
-	<true/>
-	<key>IntelGFX</key>
-	<true/>
-	<key>LAN</key>
-	<true/>
-	<key>LPC</key>
-	<true/>
-	<key>NVidia</key>
-	<true/>
-	<key>SATA</key>
-	<true/>
-	<key>SmBUS</key>
-	<true/>
-	<key>USB</key>
-	<true/>
-	<key>WIFI</key>
-	<true/>
-</dict>
-```
-
------
-## DSDT / SlpSmiAtWake
-
-```
-<key>SlpSmiAtWake</key>
-<true>
-```
-
-It adds SLP_SMI_EN=0 at every wake. It may help solve sleep and shutdown issues on UEFI boot.
-
------
 ## DSDT / SuspendOverride
 
 
@@ -494,7 +434,7 @@ It adds SLP_SMI_EN=0 at every wake. It may help solve sleep and shutdown issues 
 <true>
 ```
 
-Influences the DSDT patch `FixShutdown_0004` and extends the fix from state 5 to 3, 4 and 5 (sleep and suspend).
+Influences the DSDT patch `FixShutdown` and extends the fix from state 5 to 3, 4 and 5 (sleep and suspend).
 
 -----
 ## DSDT / ReuseFFFF
@@ -504,7 +444,19 @@ Influences the DSDT patch `FixShutdown_0004` and extends the fix from state 5 to
 <true>
 ```
 
-Some OEM DSDT contains some device with `Name (_ADR, 0xFFFF)`. This is a big problem as I can convert it to ADR=0 and inject properties but this is dangerous patch, it may lead to panic on IOPCIFamily.kext. So this key is proposed which will convert this device to (ADR, 0) and reused for injection. (FakeID for example)
+Some OEM DSDT contains some device with `Name (_ADR, 0xFFFF)`. This is a big problem as we can convert it to ADR=0 and inject properties but this is dangerous patch, it may lead to panic on IOPCIFamily.kext. So this key is proposed which will convert this device to (ADR, 0) and reused for injection. (FakeID for example)
+
+-----
+## DSDT / PNLF_UID
+
+```
+<key>PNLF_UID</key>
+<string>0x0A</string>
+```
+
+Assign the value for your PNLF device. If you have no it then you should use DSDT fix AddPNLF.
+The _UID value changes it behaviour for brightness control. Each UID corresponds to some MacBook value. If you have exactly the same screen then use the value from those book. If unsure then don't use UID substitution. Clover knows what to do.
+
 
 -----
 ## DSDT / Rtc8Allowed
@@ -632,12 +584,12 @@ Limits the maximal CPU frequency.
 - `1` - Reduce frequency by one step
 - `2` - Reduce frequency by two steps
 
-Example: A Core2Duo T8300 with 2400 MHz operates at a maximal frequency of 2000 MHz when limited by two steps. This parameter might be used to reduce heat in mobile systems.
+Example: A Core2Duo T8300 with 2400 MHz operates at a maximal frequency of 2000 MHz when limited by two steps. This parameter might be used to reduce heating in mobile systems.
 
-The same parameter exists in platform plists, for example in:*System/Library/Extensions/IOPlaEormPluginFamily.kext/Contents/PlugIns/ACPI_SMC_PlaEormPlugin.kext/Contents/Resources/MacBook5_1.plist*.
+The same parameter exists in platform plists, for example in:*System/Library/Extensions/IOPlatformPluginFamily.kext/Contents/PlugIns/ACPI_SMC_PlatformPlugin.kext/Contents/Resources/MacBook5_1.plist*.
 They will be discussed later.
 
-Other CPUs may need other values. This value has a reversed effect on a Core2Quad for instance. The optimal value is `1` in this case. It may be a DSDT error, though.
+Other CPUs may need other values. This value has a reversed effect on a Core2Quad for instance. The optimal value is `1` in this case. It might be a DSDT error, though.
 
 -----
 ## SSDT / UnderVoltStep
@@ -683,17 +635,11 @@ Introduces as an analogy to the minimal multiplier but not really necessary. It 
   </dict>
   <dict>
     <key>Signature</key>
-    <string>SSDT</string>
-    <key>TableId</key>
-    <string>SataAddr</string>
-  </dict>
-  <dict>
-    <key>Signature</key>
     <string>BGRT</string>
   </dict>
   <dict>
     <key>TableId</key>
-    <string>A M I</string> (WARNING: DO NOT DO THIS!!!!!!!)
+    <string>A M I</string>   -- WARNING: DO NOT DO THIS!!!!!!!
   </dict>
   ...
 </array>
@@ -726,9 +672,8 @@ FixHeaders should be in common ACPI section, it is not DSDT-only fix.
 ```
 The fix is recommended to all users even if you are not going to fix DSDT. 
 Anyway the fix is safe.
+The reason for the fix is sometimes an ACPI table to have a name with national characters which is impossible for macOS.
  
-Old setting inside DSDT fixes remains for backward compatibility but I recommend to exclude it from those section.
-
 
 ## Boot: ⇩
 
