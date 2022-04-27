@@ -82,7 +82,7 @@ Not recommended.
 -----
 ## FixSATA bit(10)
 
-Fixes several SATA problems and removes yellow hard drive icons by masking the controller as ICH6. The method is controversial but it can fix the DVD drive and simply replacing the hard drive icons is not enough in this case. An alternative is to patch the kext AppleAHCIPort.kext, see [KextsToPatch](https://sourceforge.net/p/cloverefiboot/wiki/Configuration#KextsToPatch).
+Fixes several SATA problems and removes yellow hard drive icons by masking the controller as ICH6. The method is controversial but it can fix the DVD drive and simply replacing the hard drive icons is not enough in this case. An alternative is to patch the kext AppleAHCIPort.kext.
 Not recommended.
 
 -----
@@ -128,7 +128,7 @@ This device is used for IntelHDxxx graphics. Adding them if very desirable opera
 -----
 ## FixIntelGfx
 
-New way IntelGFX device will not be patched without this bit.
+Correct device class for the IGPU from 038000 to display class 030000
 
 -----
 ## FixWAK
@@ -138,7 +138,7 @@ adding Return(Package(0)) into method _WAK if absent. This patch is for warning 
 -----
 ## DeleteUnused
 
-There are not used devices like Floppy drive, LPT port and others that will be good to delete from DSDT.
+There are not used devices like Floppy drive, LPT port and others that will be good to delete from DSDT to not occupy interrupts.
 
 -----
 ## FixADP1
@@ -149,6 +149,18 @@ Rename AC0 device to ADP1 device.
 ## AddPNLF
 
 Adding device PNLF is very useful: only with it you may have brightness control. This patch is also influence on good Sleep/Wake of the system.
+
+In my case there are:
+DSDT_FIX: AddPNLF
+OEM SSDT NvdTable, but _DSM -> ZDSM corrected by Clover. No new _DSM
+No additional kexts.
+
+A trick to assign keys to reduce/increase brightness:
+1.  Insert temporarily USB keyboard
+2.  Control Panel -> Keyboard -> Shotcuts -> Screen (appeared due to USB keyboard)
+3.  Assign F1 to Reduce brightness and F2 to Increase. No other combinations!
+4.  After removing the USB keyboard assigning will continue working.
+
 
 -----
 ## FixS3D
