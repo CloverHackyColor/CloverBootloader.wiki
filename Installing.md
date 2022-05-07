@@ -1,3 +1,10 @@
+## Using the installer
+
+Each Clover revision contains file Clover***.pkg which is macOS executable installer to make all work automatically.
+![Screenshot 2022-05-07 at 20 25 00](https://user-images.githubusercontent.com/485515/167265123-033556f5-80a4-4ecc-a1a8-8949e745d950.png)
+
+If you want to make this manually then read carefully.
+
 ## Install for legacy boot
 
 When you power on your computer you see BIOS which want to start some operating system. Old computers (legacy computers) have legacy BIOS which is able to boot some drive HDD, CDROM or USB-HDD.
