@@ -66,3 +66,16 @@ and this is recommended configuration because BOOTX64.EFI and bootmgfw.efi will 
 See picture
 ![screenshot1](https://user-images.githubusercontent.com/485515/167264824-e4b45fa2-ca85-4f6c-a505-5ef99f1c8acc.png)
 Second button in low row will perform the writing /EFI/CLOVER/CLOVERX64.EFI into BIOS as first boot option.
+
+To do this manually you may launch Shell.efi (this is the first button in low row at the Clover GUI).
+````
+> fs0:
+> cd \EFI\CLOVER
+> bcfg boot add 0 cloverx64.efi "start Clover"
+> exit
+````
+
+More options about bcfg command you may see by the command
+````
+> help bcfg boot
+````
