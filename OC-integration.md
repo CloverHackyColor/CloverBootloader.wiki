@@ -32,8 +32,8 @@ Set default and most recommended values
             <false/>                           -- in some rare cases memory after hibernation can be 
                                                   wrong mapped. Usually no.
             <key>EnableSafeModeSlide</key>
-            <true/>                            -- safe mode (-x) by default will use slide=0. You may set
-                                                  other value if enable.
+            <false/>                           -- safe mode (-x) by default will use slide=0. You may set
+                                                  other value if enable. Mojave crashes with <true>. Ventura works.
             <key>EnableWriteUnprotector</key>
             <true/>                            -- clear memory protect bit. See note below.
             <key>ForceExitBootServices</key>
