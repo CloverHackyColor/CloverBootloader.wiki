@@ -54,7 +54,9 @@ Last but not least you can set them to `0x0`/`0x0` to allow the use of default F
 
 This parameter affects the power profile, which will be written into table FADT.
 
+~~~
 Value|Type|Power supply type :---|:---|:--- 1|Desktop|AC 2|Mobile|Battery 3|Server|SmartUPS
+~~~
 
 Clover will choose between 1 and 2 according to the mobility bit and according to the `Mobile` parameter in SMBIOS. It is, for example, possible to fake a mobile MacMini. Value 3 will be chosen if this parameter is enabled.
 
