@@ -2026,7 +2026,8 @@ This parameter is only useful for Nvidia video cards and configures types and us
 
 Following table exists (found somewhere on insanelymac) but its correctness is debatable:
 
-![img](http://f.cl.ly/items/40260d0s273o3r1R3r0i/clover_nvcap.png)
+![image](https://user-images.githubusercontent.com/485515/184123437-d5a39f55-6e22-4158-89c7-010fce0cc0bb.png)
+
 
 You can also find other methods on calculating a correct value for this line.
 
