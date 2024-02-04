@@ -162,7 +162,6 @@ UPDATE: Since rev2524 (and with better placement with rev2534) the Banner can no
 
 ```
 <key>Banner</key>
-<array>
     <dict>
         <key>Path</key>
         <string>logo_trans.png</string>
@@ -179,7 +178,7 @@ UPDATE: Since rev2524 (and with better placement with rev2534) the Banner can no
         <key>NudgeY</key>
         <integer>nn</integer>
     </dict>
-</array>
+
 ```
 
 See the Anime section for an explanation of these settings.
