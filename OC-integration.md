@@ -3,13 +3,13 @@
 
 **Rev 5119 commit 620401d**
 
-Included [OcQuirks](https://github.com/ReddestDream/OcQuirks) and [OpenRuntime](https://github.com/acidanthera/OpenCorePkg/tree/master/Platform/OpenRuntime) into Clover repository.
+Included  [OpenRuntime](https://github.com/acidanthera/OpenCorePkg/tree/master/Platform/OpenRuntime) into Clover repository.
 
 The drivers will be built at Clover compilation.
 
 **commit 60901993b**
 
-OcQuirks driver and plist now excluded. Now Quirks included into config.plist as separate section
+Now Quirks included into config.plist as separate section
 
 -----
 ## Quirks: ⇩
