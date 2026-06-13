@@ -16,6 +16,8 @@ drive must be formatted to GPT and have first partition EFI formatted to FAT32. 
 We have several variants but recommended one is **boot0af**
 It can be installed from macOS by command.
 
+## This is of an HFS+J Volume
+
 #### Make sur you have the complete folder `CloverV2` from here -> [CloverV2](https://github.com/CloverHackyColor/CloverBootloader/releases/download/5172/CloverV2-5172.zip)
 
 You need to copy folder `x64` from `Bootloaders` folder in folder `BootSectors`
