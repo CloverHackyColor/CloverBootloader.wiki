@@ -26,19 +26,30 @@ You need to copy folder `x64` from `Bootloaders` folder in folder `BootSectors`
 
 <img width="731" height="399" alt="Screenshot 2026-06-10 at 9 18 48 PM" src="https://github.com/user-attachments/assets/38e2685c-24e1-4172-856f-b47d21fe7190" />
 
-`cd /CloverV2/BootSectors`
+### First Command ⬇︎
+`diskutil list`
 
-`sudo fdisk -f boot0af -u -y /dev/rdisk0`
+<img width="629" height="497" alt="Screenshot 2026-06-13 at 6 54 46 PM" src="https://github.com/user-attachments/assets/3ad484f1-08c8-4c5c-9d05-57e4ca60374e" />
 
-`sudo dd if=boot1h2 of=/dev/rdisk0s2`
+### Bootloader Command ⬇︎
 
-`cp /CloverV2/BootSectors/x64/boot6 /Volumes/USB/boot`
+```
+cd /CloverV2/BootSectors
+sudo fdisk -f boot0af -u -y /dev/rdisk9
+sudo dd if=boot1h2 of=/dev/rdisk9s2
+```
+- Mount EFI partition /dev/disk9s1 (Volumes/USB) with any EFI Mounter tool
+#### Copy /CloverV2/BootSectors/x64/`boot6` to /Volumes/EFI
+- Rename boot6 to boot
 
-`cp EFI (Your EFI) -> /Volumes/USB`
+#### Copy EFI (Your EFI) -> /Volumes/Install macOS Tahoe
 
-Note: disk0 is an example, as is /Volumes/USB
+### This is what it should look like
 
-<img width="731" height="423" alt="Screenshot 2026-06-10 at 9 46 50 PM" src="https://github.com/user-attachments/assets/2931aa25-a14f-43d4-b560-b14c7a9cca20" />
+<img width="929" height="449" alt="Screenshot 2026-06-13 at 7 02 47 PM" src="https://github.com/user-attachments/assets/ed7d210e-c6de-443b-aa86-ecfbfc4cf49e" />
+
+
+Note: disk9 is an example, as is /Volumes/Install macOS Tahoe
 
 
 ----------------------------------------
