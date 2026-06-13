@@ -28,7 +28,7 @@ You need to copy folder `x64` from `Bootloaders` folder in folder `BootSectors`
 
 `sudo fdisk -f boot0af -u -y /dev/rdisk0`
 
-`sudo dd if=boot1h2 of=/dev/rdisk0`
+`sudo dd if=boot1h2 of=/dev/rdisk0s2`
 
 `cp /CloverV2/BootSectors/x64/boot6 /Volumes/USB/boot`
 
