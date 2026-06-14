@@ -20,11 +20,12 @@ It can be installed from macOS by command.
 
 #### Make sur you have the complete folder `CloverV2` from here -> [CloverV2](https://github.com/CloverHackyColor/CloverBootloader/releases/download/5172/CloverV2-5172.zip)
 
-You need to copy folder `x64` from `Bootloaders` folder in folder `BootSectors`
+### This is what it should look like ⬇︎
+<img width="935" height="446" alt="Screenshot 2026-06-13 at 9 51 47 PM" src="https://github.com/user-attachments/assets/53c3d638-3b7b-436d-aae9-e9f164c71b15" />
 
-### This is what it should look like
 
-<img width="731" height="399" alt="Screenshot 2026-06-10 at 9 18 48 PM" src="https://github.com/user-attachments/assets/38e2685c-24e1-4172-856f-b47d21fe7190" />
+
+
 
 ### First Command ⬇︎
 `diskutil list`
@@ -38,16 +39,14 @@ cd /CloverV2/BootSectors
 sudo fdisk -f boot0af -u -y /dev/rdisk9
 sudo dd if=boot1h2 of=/dev/rdisk9s2
 ```
-- Mount EFI partition /dev/disk9s1 (Volumes/USB) with any EFI Mounter tool
-#### Copy /CloverV2/BootSectors/x64/`boot6` to /Volumes/EFI
+#### Copy /CloverV2/Bootloaders/x64/`boot6` to /Volumes/Install macOS Tahoe
 - Rename boot6 to boot
 
 #### Copy EFI (Your EFI) -> /Volumes/Install macOS Tahoe
 
 ### This is what it should look like
 
-<img width="929" height="449" alt="Screenshot 2026-06-13 at 7 02 47 PM" src="https://github.com/user-attachments/assets/ed7d210e-c6de-443b-aa86-ecfbfc4cf49e" />
-
+<img width="934" height="453" alt="Screenshot 2026-06-13 at 9 49 06 PM" src="https://github.com/user-attachments/assets/b582d435-2f6e-4bf8-a684-dc4666a79e32" />
 
 Note: disk9 is an example, as is /Volumes/Install macOS Tahoe
 
