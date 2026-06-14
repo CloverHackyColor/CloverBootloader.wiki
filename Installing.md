@@ -16,42 +16,9 @@ drive must be formatted to GPT and have first partition EFI formatted to FAT32. 
 We have several variants but recommended one is **boot0af**
 It can be installed from macOS by command.
 
-## This is of an HFS+J Volume
-
-#### Make sur you have the complete folder `CloverV2` from here -> [CloverV2](https://github.com/CloverHackyColor/CloverBootloader/releases/download/5172/CloverV2-5172.zip)
-
-### This is what it should look like ⬇︎
-<img width="935" height="446" alt="Screenshot 2026-06-13 at 9 51 47 PM" src="https://github.com/user-attachments/assets/53c3d638-3b7b-436d-aae9-e9f164c71b15" />
+`sudo fdisk440 -f boot0 -u -y /dev/rdisk0`
 
 
-
-
-
-### First Command ⬇︎
-`diskutil list`
-
-<img width="629" height="497" alt="Screenshot 2026-06-13 at 6 54 46 PM" src="https://github.com/user-attachments/assets/3ad484f1-08c8-4c5c-9d05-57e4ca60374e" />
-
-### Bootloader Command ⬇︎
-
-```
-cd /CloverV2/BootSectors
-sudo fdisk -f boot0af -u -y /dev/rdisk9
-sudo dd if=boot1h2 of=/dev/rdisk9s2
-```
-#### Copy /CloverV2/Bootloaders/x64/`boot6` to /Volumes/Install macOS Tahoe
-- Rename boot6 to boot
-
-#### Copy EFI (Your EFI) -> /Volumes/Install macOS Tahoe
-
-### This is what it should look like
-
-<img width="934" height="453" alt="Screenshot 2026-06-13 at 9 49 06 PM" src="https://github.com/user-attachments/assets/b582d435-2f6e-4bf8-a684-dc4666a79e32" />
-
-Note: disk9 is an example, as is /Volumes/Install macOS Tahoe
-
-
-----------------------------------------
 or by 
 ````
 dd if=/dev/rdisk0 count=1 bs=512 of=origMBR
