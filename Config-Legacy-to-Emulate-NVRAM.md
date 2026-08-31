@@ -260,7 +260,15 @@ This captures the *very last* NVRAM state — e.g. a Startup Disk click made one
 
 ### 1 — Install
 
-    Install the Clover Package
+- Install the Clover Package with this specifics options
+    
+<img width="821" height="571" alt="Option" src="https://github.com/user-attachments/assets/a97bf22d-94dc-4421-ac7d-429e77d6d782" />
+
+## Replace the folder drivers/`BIOS` by the one attaching bellow
+[BIOS.zip](https://github.com/user-attachments/files/31625054/BIOS.zip)
+
+### INSTALL:
+
     cd /Library/Application\ Support/CloverLogoutHook
     chmod +x ./CloverLogoutHook.command
     sudo ./CloverLogoutHook.command install
