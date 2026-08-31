@@ -66,11 +66,9 @@
 
 2. For Big Sur 11 and above you will need in `/EFI/CLOVER/config.plist` Boot/Arguments → `amfi=0x80`
 
-3. Again for Big Sur 11 and above you will need in `/EFI/CLOVER/config.plist` RtVariables/CsrActiveConfig → `0x803` and RtVariables/BooterConfig → `0x28`
+3. Check EmuVariableUefi.efi, OpenRuntime.efi exists in → /EFI/CLOVER/drivers/BIOS/ — Legacy boots never load drivers/UEFI/
 
-> ⚠️ Warning: Never use this key in `/EFI/CLOVER/config.plist` Boot/Arguments → `DefaultVolume` or `LastBootedVolume` because it will create an error in the native Startup Disk when you choose the boot disk.
->
-> Don't worry, `NVRAM` will emulate it natively.
+4. Again for Big Sur 11 and above you will need in `/EFI/CLOVER/config.plist` RtVariables/CsrActiveConfig → `0x803` and RtVariables/BooterConfig → `0x28`
 
 ---
 
