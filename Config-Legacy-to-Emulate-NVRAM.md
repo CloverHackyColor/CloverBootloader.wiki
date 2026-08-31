@@ -403,9 +403,9 @@ Always include the four musketeers:
 
 | macOS | Version | Status |
 |---|---|---|
-| Snow Leopard | 10.6 | ✅ Boots via this tool — daemon untested there (reading covered) |
-| Lion | 10.7 | ⚠️ Same mechanism as Mavericks — untested |
-| Mountain Lion | 10.8 | ⚠️ Same mechanism as Mavericks — untested |
+| Snow Leopard | 10.6 | ✅ **Validated — v1.6.1 HFS boot support** |
+| Lion | 10.7 | ✅ **Validated — v1.6.1 HFS boot support** |
+| Mountain Lion | 10.8 | ✅ **Validated — v1.6.1 HFS boot support** |
 | **Mavericks** | **10.9** | ✅ **Validated — v1.4 HFS boot support** |
 | **Yosemite** | **10.10** | ✅ **Validated** |
 | **El Capitan** | **10.11** | ✅ **Validated** |
