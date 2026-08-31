@@ -260,7 +260,7 @@ This captures the *very last* NVRAM state — e.g. a Startup Disk click made one
 
 ### 1 — Install
 
-    git clone https://github.com/chris1111/CloverLogoutHook.git
+    Install the Clover Package
     cd /Library/Application\ Support/CloverLogoutHook
     chmod +x ./CloverLogoutHook.command
     sudo ./CloverLogoutHook.command install
