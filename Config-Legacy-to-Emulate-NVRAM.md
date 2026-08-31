@@ -9,7 +9,7 @@
 
 <div align="center">
   
-![Version](https://img.shields.io/badge/version-1.6-success) ![Validated](https://img.shields.io/badge/validated-10.9%20%E2%86%92%2026-gold) ![Dependencies](https://img.shields.io/badge/dependencies-zero-brightgreen) ![License](https://img.shields.io/badge/license-GPL--V3-blue) [![pages-build-deployment](https://github.com/chris1111/CloverLogoutHook/actions/workflows/pages/pages-build-deployment/badge.svg)](https://github.com/chris1111/CloverLogoutHook/actions/workflows/pages/pages-build-deployment) ![Edition](https://img.shields.io/badge/edition-🍀-important)
+![Version](https://img.shields.io/badge/version-1.6-success) ![Validated](https://img.shields.io/badge/validated-10.9%20%E2%86%92%2026-gold) ![Dependencies](https://img.shields.io/badge/dependencies-zero-brightgreen) ![License](https://img.shields.io/badge/license-GPL--V3-blue) ![Edition](https://img.shields.io/badge/edition-🍀-important)
 
 <img src="https://github.com/user-attachments/assets/0997ffe1-bcb3-4f21-b838-1da601274ad8" width="128" alt="Clover Logo"/>
 
