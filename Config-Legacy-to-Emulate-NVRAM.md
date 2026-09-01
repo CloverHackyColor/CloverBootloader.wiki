@@ -45,6 +45,12 @@
 15. [Performance & System Impact](#performance--system-impact)
 16. [Credits](#credits)
 
+<div align="right">
+
+[⬆️ Back to top](#readme)
+
+</div>
+
 ---
 
 ## Overview
@@ -68,6 +74,12 @@
 3. Check `EmuVariableUefi.efi`, `OpenRuntime.efi` exists in → `/EFI/CLOVER/drivers/BIOS/` — Legacy boots never load `drivers/UEFI/`
 
 4. Again for Big Sur 11 and above you will need in `/EFI/CLOVER/config.plist` RtVariables/CsrActiveConfig → `0x803` and RtVariables/BooterConfig → `0x28`
+
+<div align="right">
+
+[⬆️ Back to top](#readme) · [📑 Contents](#-contents)
+
+</div>
 
 ---
 
@@ -112,6 +124,12 @@
     │  → boot-manager honors efi-boot-device → auto-selects volume        │
     └─────────────────────────────────────────────────────────────────────┘
 
+<div align="right">
+
+[⬆️ Back to top](#readme) · [📑 Contents](#-contents)
+
+</div>
+
 ---
 
 ## The Sticky-Anchor Pattern
@@ -140,6 +158,12 @@ The core innovation. A naive NVRAM-to-file dump has a fatal flaw on Hackintosh:
 
 > ✅ **Property:** `final` is always a *superset* — fresh values from live overwrite old ones, and the anchor re-adds anything live has lost. Selecting **A→B→A→…** works indefinitely because the fresh live value always lands in the final file.
 
+<div align="right">
+
+[⬆️ Back to top](#readme) · [📑 Contents](#-contents)
+
+</div>
+
 ---
 
 ## ESP Mount Strategy
@@ -153,6 +177,12 @@ The daemon never keeps a persistent mount and never interferes with user tools. 
 | Change detected, user already has the volume mounted | **Reuse user's mount** — never steal or eject |
 
 Mount point used for transient operations: `/private/var/.CloverEFI` (dot-prefixed → invisible to Finder).
+
+<div align="right">
+
+[⬆️ Back to top](#readme) · [📑 Contents](#-contents)
+
+</div>
 
 ---
 
@@ -173,6 +203,12 @@ Two worlds, one resolver:
 
 *Only macOS built-ins: `mount`, `diskutil`, `awk`. No external interpreters.*
 
+<div align="right">
+
+[⬆️ Back to top](#readme) · [📑 Contents](#-contents)
+
+</div>
+
 ---
 
 ## Self-Healing Pass
@@ -181,6 +217,12 @@ Two safety nets run against file corruption or external amputation:
 
 1. **At daemon start** (after every boot): a forced sync pass (`force=1`) rebuilds `nvram.plist` from `live ⊕ anchor`, bypassing the no-change fast path.
 2. **Every 60 s** (`VERIFY_EVERY=30` cycles × 2 s): if the on-volume file lacks any key present in the anchor, a forced rebuild is triggered automatically.
+
+<div align="right">
+
+[⬆️ Back to top](#readme) · [📑 Contents](#-contents)
+
+</div>
 
 ---
 
@@ -219,6 +261,12 @@ An example below ⬇
 
 *Note: on modern macOS the live NVRAM write is refused by the kernel (expected) — persistence travels through the nvram.plist file, which Clover imports at every boot.*
 
+<div align="right">
+
+[⬆️ Back to top](#readme) · [📑 Contents](#-contents)
+
+</div>
+
 ---
 
 ## Shutdown Flush
@@ -233,6 +281,12 @@ An example below ⬇
     trap on_shutdown TERM INT
 
 This captures the *very last* NVRAM state — e.g. a Startup Disk click made one second before shutdown — before the OS releases the disks.
+
+<div align="right">
+
+[⬆️ Back to top](#readme) · [📑 Contents](#-contents)
+
+</div>
 
 ---
 
@@ -250,6 +304,12 @@ This captures the *very last* NVRAM state — e.g. a Startup Disk click made one
 | `clean` | ✓ | Wipe tmp files, snapshots, sticky anchor *(re-seed required after)* |
 | `prune` | ✓ | Rebuild file strictly from live (drops consumed keys) |
 | `version` | – | Print version banner |
+
+<div align="right">
+
+[⬆️ Back to top](#readme) · [📑 Contents](#-contents)
+
+</div>
 
 ---
 
@@ -325,6 +385,12 @@ Install the daemon on **every modern macOS you boot from** (v1.4 supports HFS+ b
     sudo ./CloverLogoutHook.command clean              # reset logs + anchor (re-seed after)
     sudo ./CloverLogoutHook.command uninstall          # full removal
 
+<div align="right">
+
+[⬆️ Back to top](#readme) · [📑 Contents](#-contents)
+
+</div>
+
 ---
 
 ## Support & Troubleshooting
@@ -370,6 +436,12 @@ Always include the four musketeers:
 - Last 30 lines of `/Library/Logs/CloverHook/nvramhook.log`
 - Your macOS version(s), `diskutil list`, and Clover version
 
+<div align="right">
+
+[⬆️ Back to top](#readme) · [📑 Contents](#-contents)
+
+</div>
+
 ---
 
 ## Filesystem Footprint
@@ -384,6 +456,12 @@ Always include the four musketeers:
 | `/Library/Logs/CloverHook/sticky.xml` | Persistent anchor |
 | `/Library/Logs/CloverHook/last-esp.txt` | Cached Clover-volume identifier |
 | `/private/var/.CloverEFI/` | Transient hidden mount point (only during write) |
+
+<div align="right">
+
+[⬆️ Back to top](#readme) · [📑 Contents](#-contents)
+
+</div>
 
 ---
 
@@ -419,6 +497,12 @@ Always include the four musketeers:
 
 > 🍀 **Multi-OS rigs:** the daemon only needs to run on the modern macOS installations you boot from. Older systems (Snow Leopard, Lion…) boot through the same Clover + `nvram.plist` chain and are fully covered by the persisted keys — no daemon required on them. **Validated in the field on the same machine.** 🐅
 
+<div align="right">
+
+[⬆️ Back to top](#readme) · [📑 Contents](#-contents)
+
+</div>
+
 ---
 
 ## Zero Dependencies Statement
@@ -434,6 +518,12 @@ Always include the four musketeers:
 
 > ✅ **No Homebrew. No Xcode CLT. No Python. No Node. No git.**
 > The script can be copied to any Hackintosh with Clover Legacy and works immediately after `install`.
+
+<div align="right">
+
+[⬆️ Back to top](#readme) · [📑 Contents](#-contents)
+
+</div>
 
 ---
 
@@ -503,11 +593,23 @@ The **live-wins + fast-path design** keeps the CPU near zero:
     ps aux | grep clover-logout-hook | grep -v grep
     sudo launchctl bootstrap system /Library/LaunchDaemons/com.clover.nvramhook.daemon.plist
 
+<div align="right">
+
+[⬆️ Back to top](#readme) · [📑 Contents](#-contents)
+
+</div>
+
 ---
 
 ## Credits
 
 Built by [chris1111](https://github.com/chris1111) and [AI GLM-5](https://z.ai/model-api) during a live debugging session (August 2026).
+
+<div align="right">
+
+[⬆️ Back to top](#readme) · [📑 Contents](#-contents)
+
+</div>
 
 ---
 
