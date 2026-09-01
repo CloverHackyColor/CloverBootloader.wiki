@@ -1,8 +1,7 @@
 <!DOCTYPE README-markdown>
 <!--
   ═══════════════════════════════════════════════════════════════════
-   CLOVERLOGOUTHOOK — README.MD (contenu markdown à copier tel quel)
-   Utilisation : copier TOUT ce qui suit, coller dans README.md
+   CLOVERLOGOUTHOOK — WIKI README (CloverHackyColor/CloverBootloader)
   ═══════════════════════════════════════════════════════════════════
 -->
 
@@ -29,26 +28,26 @@
 
 ## 📑 Contents
 
-1. [Overview](#-overview)
-2. [Architecture](#-architecture)
-3. [The Sticky-Anchor Pattern](#-the-sticky-anchor-pattern)
-4. [ESP Mount Strategy](#-esp-mount-strategy)
-5. [Boot-Volume Resolution](#-boot-volume-resolution)
-6. [Self-Healing Pass](#-self-healing-pass)
-7. [Boot-Args Control](#-boot-args-control-v15)
-8. [Shutdown Flush](#-shutdown-flush)
-9. [Command Surface](#-command-surface)
-10. [Usage](#-usage)
-11. [Support & Troubleshooting](#-support--troubleshooting)
-12. [Filesystem Footprint](#-filesystem-footprint)
-13. [macOS Compatibility](#-macos-compatibility)
-14. [Zero Dependencies](#-zero-dependencies-statement)
-15. [Performance & System Impact](#-performance--system-impact)
-16. [Credits](#-credits)
+1. [Overview](#overview)
+2. [Architecture](#architecture)
+3. [The Sticky-Anchor Pattern](#the-sticky-anchor-pattern)
+4. [ESP Mount Strategy](#esp-mount-strategy)
+5. [Boot-Volume Resolution](#boot-volume-resolution)
+6. [Self-Healing Pass](#self-healing-pass)
+7. [Boot-Args Control v1.5+](#boot-args-control-v15)
+8. [Shutdown Flush](#shutdown-flush)
+9. [Command Surface](#command-surface)
+10. [Usage](#usage)
+11. [Support & Troubleshooting](#support--troubleshooting)
+12. [Filesystem Footprint](#filesystem-footprint)
+13. [macOS Compatibility](#macos-compatibility)
+14. [Zero Dependencies Statement](#zero-dependencies-statement)
+15. [Performance & System Impact](#performance--system-impact)
+16. [Credits](#credits)
 
 ---
 
-## 🎯 Overview
+## Overview
 
 `CloverLogoutHook` is a **script + system-level LaunchDaemon** used to emulate non-volatile random-access memory (NVRAM) on systems where native NVRAM is broken, non-functional, or loses its data upon shutdown. It keeps your **Startup Disk choice alive** across reboots, shutdowns, and bootloader overrides on Hackintosh systems running **Clover Legacy Boot**.
 
@@ -66,13 +65,13 @@
 
 2. For Big Sur 11 and above you will need in `/EFI/CLOVER/config.plist` Boot/Arguments → `amfi=0x80`
 
-3. Check EmuVariableUefi.efi, OpenRuntime.efi exists in → /EFI/CLOVER/drivers/BIOS/ — Legacy boots never load drivers/UEFI/
+3. Check `EmuVariableUefi.efi`, `OpenRuntime.efi` exists in → `/EFI/CLOVER/drivers/BIOS/` — Legacy boots never load `drivers/UEFI/`
 
 4. Again for Big Sur 11 and above you will need in `/EFI/CLOVER/config.plist` RtVariables/CsrActiveConfig → `0x803` and RtVariables/BooterConfig → `0x28`
 
 ---
 
-## 🏗️ Architecture
+## Architecture
 
     ┌─────────────────────────────────────────────────────────────────────┐
     │                         macOS KERNEL SPACE                          │
@@ -115,7 +114,7 @@
 
 ---
 
-## 🛠️ The Sticky-Anchor Pattern
+## The Sticky-Anchor Pattern
 
 The core innovation. A naive NVRAM-to-file dump has a fatal flaw on Hackintosh:
 
@@ -143,7 +142,7 @@ The core innovation. A naive NVRAM-to-file dump has a fatal flaw on Hackintosh:
 
 ---
 
-## 🔒 ESP Mount Strategy
+## ESP Mount Strategy
 
 The daemon never keeps a persistent mount and never interferes with user tools. The volume appears **nowhere on the desktop**, no Finder sidebar entry, no residual state.
 
@@ -157,7 +156,7 @@ Mount point used for transient operations: `/private/var/.CloverEFI` (dot-prefix
 
 ---
 
-## 🗺️ Boot-Volume Resolution
+## Boot-Volume Resolution
 
 Two worlds, one resolver:
 
@@ -176,7 +175,7 @@ Two worlds, one resolver:
 
 ---
 
-## 🩹 Self-Healing Pass
+## Self-Healing Pass
 
 Two safety nets run against file corruption or external amputation:
 
@@ -185,7 +184,7 @@ Two safety nets run against file corruption or external amputation:
 
 ---
 
-## 🎛️ Boot-Args Control (v1.5+)
+## Boot-Args Control (v1.5+)
 
 `boot-args` can be managed **from the terminal, without touching config.plist** — using the `setargs` command. The value is stored in the sticky anchor and the Clover file as **native EFI binary form** (`<data>`).
 
@@ -222,7 +221,7 @@ An example below ⬇
 
 ---
 
-## 💾 Shutdown Flush
+## Shutdown Flush
 
 `launchd` sends `SIGTERM` at shutdown/restart; `Ctrl+C` sends `SIGINT`. The trap:
 
@@ -237,7 +236,7 @@ This captures the *very last* NVRAM state — e.g. a Startup Disk click made one
 
 ---
 
-## ⌨️ Command Surface
+## Command Surface
 
 | Command | sudo? | Purpose |
 |---|:---:|---|
@@ -254,50 +253,48 @@ This captures the *very last* NVRAM state — e.g. a Startup Disk click made one
 
 ---
 
-## 🚀 Usage
+## Usage
 
 ### 1 — Install
 
 - Install the Clover Package with this specifics options
-    
-<img width="821" height="571" alt="Option" src="https://github.com/user-attachments/assets/a97bf22d-94dc-4421-ac7d-429e77d6d782" />
 
-## Replace the folder drivers/`BIOS` In /EFI/CLOVER by the one attaching bellow
-- All the drivers necessary for a legacy configuration are present. [BIOS.zip](https://github.com/user-attachments/files/31648735/BIOS.zip)
+![Option](https://github.com/user-attachments/assets/a97bf22d-94dc-4421-ac7d-429e77d6d782)
 
-- Reboot your Hackintosh before using the command for installing CloverLogoutHook
+- Replace the folder `drivers/BIOS` in `/EFI/CLOVER` by the one attached below. All the drivers necessary for a legacy configuration are present: [BIOS.zip](https://github.com/user-attachments/files/31648735/BIOS.zip)
 
+- Reboot your Hackintosh **before** using the command for installing CloverLogoutHook
 
 ### INSTALL:
 
     cd /Library/Application\ Support/CloverLogoutHook
     chmod +x ./CloverLogoutHook.command
     sudo ./CloverLogoutHook.command install
----------------------------------------------
 
 ### VERIFYING:
+
     cd /Library/Application\ Support/CloverLogoutHook
     ./CloverLogoutHook.command diagnose
----------------------------------------------
 
 ### Quick health check (always start here)
+
     cd /Library/Application\ Support/CloverLogoutHook
     ./CloverLogoutHook.command status
     ./CloverLogoutHook.command diagnose
     tail -30 /Library/Logs/CloverHook/nvramhook.log
 
-#### Note if you use Boot-Args Control: Use sudo for diagnose
-    sudo ./CloverLogoutHook.command diagnose
----------------------------------------------
+#### Note if you use Boot-Args Control: use sudo for diagnose
 
-### Boot-Args Control: An example below ⬇︎
-    sudo ./CloverLogoutHook.command setargs "-lilubetaall alcid=11 keepsyms=1 amfi=0x80 revpatch=sbvmm -v" 
----------------------------------------------
+    sudo ./CloverLogoutHook.command diagnose
+
+### Boot-Args Control: an example below ⬇︎
+
+    sudo ./CloverLogoutHook.command setargs "-lilubetaall alcid=11 keepsyms=1 amfi=0x80 revpatch=sbvmm -v"
 
 ### UNINSTALL:
+
     cd /Library/Application\ Support/CloverLogoutHook
-    sudo ./CloverLogoutHook.command uninstall 
----------------------------------------------
+    sudo ./CloverLogoutHook.command uninstall
 
 ### 2 — Seed the anchor (once)
 
@@ -330,7 +327,7 @@ Install the daemon on **every modern macOS you boot from** (v1.4 supports HFS+ b
 
 ---
 
-## 🛟 Support & Troubleshooting
+## Support & Troubleshooting
 
 ### Quick health check (always start here)
 
@@ -375,7 +372,7 @@ Always include the four musketeers:
 
 ---
 
-## 📁 Filesystem Footprint
+## Filesystem Footprint
 
 | Path | Purpose |
 |---|---|
@@ -390,7 +387,7 @@ Always include the four musketeers:
 
 ---
 
-## 🍎 macOS Compatibility
+## macOS Compatibility
 
 ### Required by design
 
@@ -403,9 +400,9 @@ Always include the four musketeers:
 
 | macOS | Version | Status |
 |---|---|---|
-| Snow Leopard | 10.6 | ✅ **Validated — v1.6.2 HFS boot support** |
-| Lion | 10.7 | ✅ **Validated — v1.6.2 HFS boot support** |
-| Mountain Lion | 10.8 | ✅ **Validated — v1.6.2 HFS boot support** |
+| **Snow Leopard** | 10.6 | ✅ **Validated — v1.6.2 HFS boot support** |
+| **Lion** | 10.7 | ✅ **Validated — v1.6.2 HFS boot support** |
+| **Mountain Lion** | 10.8 | ✅ **Validated — v1.6.2 HFS boot support** |
 | **Mavericks** | **10.9** | ✅ **Validated — v1.4 HFS boot support** |
 | **Yosemite** | **10.10** | ✅ **Validated** |
 | **El Capitan** | **10.11** | ✅ **Validated** |
@@ -424,7 +421,7 @@ Always include the four musketeers:
 
 ---
 
-## 📦 Zero Dependencies Statement
+## Zero Dependencies Statement
 
     bash            ✓ built-in since macOS 1.0
     awk, sed        ✓ built-in since macOS 1.0
@@ -440,9 +437,9 @@ Always include the four musketeers:
 
 ---
 
-## 📊 Performance & System Impact
+## Performance & System Impact
 
-*0.1% on average Measured on a  machine (Legacy BIOS) running the v1.6 daemon — real-world numbers from Activity Monitor and `ps aux`. This was validated on macOS.*
+*0.1% on average — measured on a machine (Legacy BIOS) running the v1.6.2 daemon — real-world numbers from Activity Monitor and `ps aux`. Validated on macOS.*
 
 ### 🧠 RAM Usage
 
@@ -508,7 +505,7 @@ The **live-wins + fast-path design** keeps the CPU near zero:
 
 ---
 
-## 🏅 Credits
+## Credits
 
 Built by [chris1111](https://github.com/chris1111) and [AI GLM-5](https://z.ai/model-api) during a live debugging session (August 2026).
 
@@ -525,5 +522,5 @@ License: GPL-3.0 Copyright © 2026 CloverHackyColor, All Rights Reserved.
 </div>
 
 <!--
-  ═══════════════ FIN DU CONTENU README.MD ═══════════════
+  ═══════════════ END OF WIKI README.MD ═══════════════
 -->
