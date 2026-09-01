@@ -10,7 +10,8 @@
   
 ![Version](https://img.shields.io/badge/version-1.6.2-success) ![Validated](https://img.shields.io/badge/validated-10.6%20%E2%86%92%2026-gold) ![Dependencies](https://img.shields.io/badge/dependencies-zero-brightgreen) ![License](https://img.shields.io/badge/license-GPL--V3-blue) ![Edition](https://img.shields.io/badge/edition-🍀-important)
 
-<img src="https://github.com/user-attachments/assets/0997ffe1-bcb3-4f21-b838-1da601274ad8" width="128" alt="Clover Logo"/>
+<img src="https://github.com/user-attachments/assets/5f5caf41-de82-4cf9-ac64-edcbfbf3cc7f" width="128" alt="Clover Logo"/>
+
 
 # CloverLogoutHook
 
