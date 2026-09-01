@@ -521,6 +521,8 @@ License: GPL-3.0 Copyright © 2026 CloverHackyColor, All Rights Reserved.
 
 </div>
 
+[Back to top ↑](https://github.com/CloverHackyColor/CloverBootloader/wiki/Emulate-NVRAM-for-Config-Legacy#-contents)
+
 <!--
   ═══════════════ END OF WIKI README.MD ═══════════════
 -->
